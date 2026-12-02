@@ -22,7 +22,7 @@ namespace COW.GamePlay
             MzPalette[0]=new Color(.55f,.18f,.88f,1);MzPalette[1]=new Color(.72f,.28f,1,1);MzPalette[2]=new Color(.85f,.50f,1,1);MzPalette[3]=new Color(.40f,.10f,.72f,1);MzPalette[4]=new Color(.28f,.05f,.55f,1);MzPalette[5]=new Color(.90f,.65f,1,1);
             MzPalette[6]=new Color(.65f,.22f,.95f,1);MzPalette[7]=new Color(.78f,.40f,1,1);MzPalette[8]=new Color(.95f,.75f,1,1);MzPalette[9]=new Color(.50f,.15f,.82f,1);MzPalette[10]=new Color(1,.40f,.70f,1);MzPalette[11]=new Color(.30f,.60f,1,1);
             MzPalette[12]=new Color(.96f,.19f,.24f,1);MzPalette[13]=new Color(1,.72f,.28f,1);MzPalette[14]=new Color(1,.95f,.35f,1);MzPalette[15]=new Color(.25f,1,.48f,1);MzPalette[16]=new Color(1,1,1,1);MzPalette[17]=new Color(.72f,.68f,.80f,1);
-            MzEspColor=MzLoadColor("ESP",MzPalette[15]);MzFovColor=MzLoadColor("FOV",Color.white);MzHealthColor=MzLoadColor("HP",MzPalette[12]);
+            MzEspColor=MzLoadColor("ESP",MzPalette[15]);MzFovColor=MzLoadColor("FOV",new Color(1,1,1,1));MzHealthColor=MzLoadColor("HP",MzPalette[12]);
             MzMenuAccent=MzLoadColor("UI",new Color(.7176f,.4784f,1f,1));
             // The tools icon defaults to MENU tint rather than FOV tint.
             MzColorTarget=1;
