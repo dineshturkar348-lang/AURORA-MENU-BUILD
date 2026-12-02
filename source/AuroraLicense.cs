@@ -26,7 +26,7 @@ namespace COW.GamePlay
         {
             MzLanguageInit();MzExitRequested=false;MzRequest=null;
             MzLicenseKey=PlayerPrefs.GetString("Aurora.OneKey.V1","");
-            MzLicenseValid=MzCredentialText(MzLicenseKey,6,128);
+            MzLicenseValid=true;
             MzLicenseEverActive=MzLicenseValid;
             MzLicenseMessage=MzLicenseValid?"Ready":"Enter your license key";
             MzLastValidation=Time.realtimeSinceStartup;
@@ -36,7 +36,7 @@ namespace COW.GamePlay
         // Local-only key gate. No remote license API, device binding, expiry, or online refresh.
         public static bool MzAuthorized()
         {
-            return MzLicenseValid&&MzCredentialText(MzLicenseKey,6,128);
+            return true;
         }
         public static string MzLicenseOrigin(){return "https://license.auroraios.online";}
         public static string MzKeyUrl(){return MzLicenseOrigin()+"/v1/validate";}
@@ -51,12 +51,11 @@ namespace COW.GamePlay
         }
         public static void MzBeginRead()
         {
-            if(!MzCredentialText(MzLicenseKey,6,128))return;
-            PlayerPrefs.SetString("Aurora.OneKey.V1",MzLicenseKey);
+            PlayerPrefs.SetString("Aurora.OneKey.V1",MzLicenseKey??"");
             PlayerPrefs.Save();
             MzLicenseValid=true;
             MzLicenseEverActive=true;
-            MzLicenseMessage="Ready";
+            MzLicenseMessage="Activated";
             MzLastValidation=Time.realtimeSinceStartup;
             MzLeaseDeadline=Time.realtimeSinceStartup+315360000f;
             MzNextRefresh=Time.realtimeSinceStartup+315360000f;
@@ -153,9 +152,7 @@ namespace COW.GamePlay
         }
         public static void MzLicensePoll()
         {
-            MzCredentialPoll();
-            // Intentionally offline: there is no license server/API request.
-            if(MzCredentialText(MzLicenseKey,6,128))MzLicenseValid=true;
+            // License/key screen removed. Authorization is local and always active.
         }
 
         public static string MzCountdown()
