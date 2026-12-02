@@ -408,7 +408,7 @@ namespace COW.GamePlay
                     if(MzTap(x+12,row,608,36)){MzSetLanguage(i);MzChooseLanguage=false;}
                 }
             }
-            row=y+218-offset;
+            row=(MzChooseLanguage?y+214+8*40:y+218)-offset;
             if(MzRowVisible(row,44,top,bottom)){
                 MzTint(.115f,.133f,.16f,o);MzFill(x,row,620,44,8);
                 MzFeedbackIcon(x+15,row+11,o);
