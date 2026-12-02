@@ -65,6 +65,12 @@ namespace COW.GamePlay
             MzTranslations=new Hashtable(180);MzTranslationRows();
             MzLocalized=new Hashtable(190);
             // Main navigation and headings.
+            MzLangRow("AIMBOT","Bidikan otomatis","Tự động ngắm","เล็งอัตโนมัติ","Otomatik nişan","تصويب تلقائي","自动瞄准","Mira automática");
+            MzLangRow("VISUALS","Visual","Hiển thị","การแสดงผล","Görseller","المرئيات","视觉","Visuais");
+            MzLangRow("MISC","Lainnya","Khác","อื่น ๆ","Diğer","متفرقات","其他","Outros");
+            MzLangRow("SETTINGS","Pengaturan","Cài đặt","ตั้งค่า","Ayarlar","الإعدادات","设置","Configurações");
+            MzLangRow("ACCOUNT","Akun","Tài khoản","บัญชี","Hesap","الحساب","账户","Conta");
+            MzLangRow("Premium Gaming Interface","Premium Gaming Interface","Giao diện chơi game cao cấp","อินเทอร์เฟซเกมระดับพรีเมียม","Premium oyun arayüzü","واجهة ألعاب متميزة","高级游戏界面","Interface de jogo premium");
             MzLangRow("Aimbot","Bidikan otomatis","Tự động ngắm","เล็งอัตโนมัติ","Otomatik nişan","تصويب تلقائي","自动瞄准","Mira automática");
             MzLangRow("Visuals","Visual","Hiển thị","การแสดงผล","Görseller","المرئيات","视觉","Visuais");
             MzLangRow("Misc","Lainnya","Khác","อื่น ๆ","Diğer","متفرقات","其他","Outros");
