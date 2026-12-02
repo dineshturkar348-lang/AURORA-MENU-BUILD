@@ -348,7 +348,7 @@ namespace COW.GamePlay
                 if(app==null)app=Type.GetType("UnityEngine.Application, UnityEngine",false);
                 if(app!=null){
                     var method=app.GetMethod("OpenURL",new Type[]{typeof(string)});
-                    if(method!=null)method.Invoke(null,new object[]{"https://t.me/aurora_ios"});
+                    if(method!=null)method.Invoke(null,new object[]{"https://t.me/aimcorerobo"});
                 }
             }catch(Exception){}
         }
