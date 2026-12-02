@@ -371,9 +371,9 @@ namespace COW.GamePlay
             float o=MzOpenAnim;
             if(!MzAuthorized()){MzLoginPopup();return;}
             float extra=MzChooseLanguage?8*40+12:0;
-            const float height=220f;
+            const float height=400f;
             float content=378f+extra;
-            
+            MzScrollBefore(x,y,height,content);
             float top=y,bottom=y+height,offset=MzScroll[4];
             float row=y-offset;
             if(MzRowVisible(row,28,top,bottom)){MzTint(.92f,.93f,.96f,o);MzText(x,row,314,MzUiText("Your subscription expires at"));}
