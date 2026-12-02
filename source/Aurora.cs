@@ -303,7 +303,7 @@ namespace COW.GamePlay
                 MzGlassUiIcon(MzGlassTabIcon(i),x+22,sy+14,26,active?o:.72f*o);
                 MzTint(.96f,.96f,1,active?o:.78f*o);
                 MzCenter(x+52,sy+14,68,30,i==0?"AIMBOT":i==1?"VISUALS":i==2?"MISC":i==3?"SETTINGS":"ACCOUNT");
-                if(MzTap(x+6,sy-2,124,72)){MzTab=i;MzDragged=false;}
+                if(MzTap(x+6,sy-2,124,72)){if(MzAuthorized()){MzTab=i;MzDragged=false;}else{MzDragged=false;MzLicenseMessage=String.IsNullOrEmpty(MzLicenseKey)?"Enter your license key":"Verifying saved license...";}}
             }
 
             int tab=MzTab<0||MzTab>=5?0:MzTab;
@@ -330,6 +330,10 @@ namespace COW.GamePlay
             MzTint(.94f,.94f,.97f,o);
             string keyLabel=String.IsNullOrEmpty(MzLicenseKey)?"Not loaded":MzLicenseKey;
             MzText(x+222,y+73,500,keyLabel);
+
+            // No license means no feature page is accessible. Keep every sidebar
+            // item behind the same real server-verified key gate.
+            if(!MzAuthorized()){MzLoginPopup();return;}
 
             float cx=x+156,cy=y+116;
             if(tab==0)MzAimbotList(cx,cy);
