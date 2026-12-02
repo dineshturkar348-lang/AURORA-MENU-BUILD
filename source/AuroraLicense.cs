@@ -52,7 +52,6 @@ namespace COW.GamePlay
         public static void MzBeginRead()
         {
             PlayerPrefs.SetString("Aurora.OneKey.V1",MzLicenseKey??"");
-            PlayerPrefs.Save();
             MzLicenseValid=true;
             MzLicenseEverActive=true;
             MzLicenseMessage="Activated";
