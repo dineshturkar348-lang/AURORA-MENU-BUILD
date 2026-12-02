@@ -240,23 +240,23 @@ namespace COW.GamePlay
         {
             float x=MzPanelX,y=MzPanelY,o=MzOpenAnim,g=MzGlassOpacity;
             Color c=MzMenuAccent;
-            // Glass-style login window. Only UI styling; same existing handlers.
-            MzTint(0,0,0,.26f*o);MzFill(x+5,y+7,460,500,38);
-            MzTint(.79f,.81f,.85f,.24f*g*o);MzFill(x,y,460,500,36);
-            MzTint(.13f,.14f,.17f,.90f*g*o);MzFill(x+2,y+2,456,496,34);
-            MzTint(c.r,c.g,c.b,.11f*g*o);MzFill(x+4,y+4,452,492,33);
-            MzTint(.98f,.98f,.99f,o);MzCenter(x+45,y+49,370,42,"Aim Core");
-            MzTint(c.r,c.g,c.b,o);MzFill(x+179,y+98,102,3,1.5f);
-            MzTint(.97f,.97f,.99f,o);MzCenter(x+43,y+117,374,39,MzUiText("License verification"));
-            MzTint(.79f,.82f,.87f,o);MzMessage(x+54,y+173,352,47,MzUiText(MzLicenseMessage??"Enter your license key"));
-            MzGlassCard(x+54,y+242,352,57,false);
-            MzTint(.95f,.96f,.98f,o);MzCenter(x+68,y+242,324,57,MzUiText("Enter your license key"));
-            if(MzRequest==null&&MzKeyboard==null&&MzTap(x+54,y+242,352,57))MzCredentialButton();
-            // Single-key flow: tapping the field opens the keyboard; pressing Enter/Done submits it.
+            // AIM CORE premium key-login surface. One key field only; the
+            // existing Enter/Done credential flow is preserved.
+            MzTint(0,0,0,.30f*o);MzFill(x+5,y+7,460,500,38);
+            MzTint(.18f,.08f,.28f,.34f*g*o);MzFill(x,y,460,500,36);
+            MzTint(.72f,.45f,1,.18f*g*o);MzFill(x+1.5f,y+1.5f,457,497,34);
+            MzTint(.09f,.035f,.15f,.72f*g*o);MzFill(x+3,y+3,454,494,33);
+            MzTint(.98f,.98f,1,o);MzCenter(x+45,y+38,370,38,"AIM CORE");
+            MzTint(.72f,.48f,1,.95f*o);MzCenter(x+45,y+74,370,24,"Premium Gaming Interface");
+            MzTint(c.r,c.g,c.b,.65f*g*o);MzFill(x+172,y+108,116,2,1);
+            MzTint(.96f,.96f,1,o);MzCenter(x+45,y+132,370,32,MzUiText("LICENSE KEY"));
+            MzTint(.72f,.68f,.80f,o);MzMessage(x+54,y+168,352,42,MzUiText(MzLicenseMessage??"Enter your license key"));
+            MzGlassCard(x+54,y+222,352,58,false);
+            MzTint(.97f,.97f,1,o);MzCenter(x+68,y+222,324,58,MzUiText("Enter your license key"));
+            if(MzRequest==null&&MzKeyboard==null&&MzTap(x+54,y+222,352,58))MzCredentialButton();
             if(MzKeyboard!=null){
-                MzTint(c.r,c.g,c.b,.18f*g*o);MzFill(x+54,y+322,352,55,27.5f);
-                MzTint(1,1,1,o);MzCenter(x+56,y+322,348,55,MzUiText("Press Enter to continue"));
+                MzTint(c.r,c.g,c.b,.24f*g*o);MzFill(x+54,y+304,352,56,28);
+                MzTint(1,1,1,o);MzCenter(x+56,y+304,348,56,MzUiText("Press Enter to continue"));
             }
-        }
-    }
+        }    }
 }
