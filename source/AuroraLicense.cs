@@ -380,8 +380,8 @@ namespace COW.GamePlay
             float o=MzOpenAnim;
             if(!MzAuthorized()){MzLoginPopup();return;}
             float extra=MzChooseLanguage?8*40+12:0;
-            const float height=400f;
-            float content=430f+extra;
+            const float height=352f;
+            float content=326f+extra;
             MzScrollBefore(x,y,height,content);
             float top=y,bottom=y+height,offset=MzScroll[4];
             float row=y-offset;
@@ -408,7 +408,7 @@ namespace COW.GamePlay
                     if(MzTap(x+12,row,608,36)){MzSetLanguage(i);MzChooseLanguage=false;}
                 }
             }
-            row=y+214+8*40-offset;
+            row=y+218-offset;
             if(MzRowVisible(row,44,top,bottom)){
                 MzTint(.115f,.133f,.16f,o);MzFill(x,row,620,44,8);
                 MzFeedbackIcon(x+15,row+11,o);
