@@ -5,7 +5,7 @@ namespace COW.GamePlay
     public partial class SceneEditBoxSelectTool:Component
     {
         // VM-owned state; player movement and the game's shared GUI skin stay separate.
-        public static bool MzInitialized,MzOpen,MzDragged,MzDrawingEsp;
+        public static bool MzInitialized,MzOpen,MzDragged,MzDrawingEsp,MzActivationScreen;
         public static GameObject MzDriver;
         public static int MzDrawBudget;
         public static bool MzUiPaint;
@@ -29,7 +29,7 @@ namespace COW.GamePlay
         {
             MzRemoveLocalConfig();
             try {
-                if(!MzInitialized){MzUiPaint=true;MzSliderTitles=new string[2];MzSliderText=new string[2];MzSliderValues=new int[2];MzSwitch=new bool[16];MzSwitchAnim=new float[16];MzSwitch[0]=true;MzSwitch[1]=true;MzSwitch[2]=false;MzSwitch[4]=true;MzSwitch[5]=true;MzSwitch[6]=true;MzSwitch[13]=true;MzSwitch[2]=false;MzSwitch[3]=false;MzSwitch[8]=false;MzSwitch[9]=false;MzAimkillEnabled=false;MzRunSpeedX5Enabled=false;MzFov=150;MzRange=150;MzEspRange=150;try{int r;if(Int32.TryParse(PlayerPrefs.GetString("Aurora.ESP.Range.V1","150"),out r))MzEspRange=Mathf.Clamp(r,30,500);}catch(Exception){}MzHeadChance=100;MzBubbleX=24;MzBubbleY=96;MzPanelX=120;MzPanelY=16;MzInitialized=true;MzAppearanceInit();try{MzMenuMode=PlayerPrefs.GetString("Aurora.MenuMode","1")=="0"?0:1;}catch(Exception){MzMenuMode=1;}MzTabIconInit();try{MzLicenseInit();}catch(Exception){MzLicenseMessage="Lỗi khởi tạo khóa. Thử nhập lại";}}
+                if(!MzInitialized){MzUiPaint=true;MzSliderTitles=new string[2];MzSliderText=new string[2];MzSliderValues=new int[2];MzSwitch=new bool[16];MzSwitchAnim=new float[16];MzSwitch[0]=true;MzSwitch[1]=true;MzSwitch[2]=false;MzSwitch[4]=true;MzSwitch[5]=true;MzSwitch[6]=true;MzSwitch[13]=true;MzSwitch[2]=false;MzSwitch[3]=false;MzSwitch[8]=false;MzSwitch[9]=false;MzAimkillEnabled=false;MzRunSpeedX5Enabled=false;MzFov=150;MzRange=150;MzEspRange=150;try{int r;if(Int32.TryParse(PlayerPrefs.GetString("Aurora.ESP.Range.V1","150"),out r))MzEspRange=Mathf.Clamp(r,30,500);}catch(Exception){}MzHeadChance=100;MzBubbleX=24;MzBubbleY=96;MzPanelX=120;MzPanelY=16;MzActivationScreen=true;MzOpen=false;MzInitialized=true;MzAppearanceInit();try{MzMenuMode=PlayerPrefs.GetString("Aurora.MenuMode","1")=="0"?0:1;}catch(Exception){MzMenuMode=1;}MzTabIconInit();try{MzLicenseInit();}catch(Exception){MzLicenseMessage="Lỗi khởi tạo khóa. Thử nhập lại";}}
                 if(MzDriver!=null)return;var g=GameObject.Find("__aurora_driver");if(g==null)g=new GameObject("__aurora_driver");if(g.GetComponent(typeof(SceneEditBoxSelectTool))==null)g.AddComponent(typeof(SceneEditBoxSelectTool));UnityEngine.Object.DontDestroyOnLoad(g);MzDriver=g;MzMainThread=System.Threading.Thread.CurrentThread.ManagedThreadId;MzAimFrame=-1;MzSilentFrame=-1;
             }catch(Exception){}
         }
@@ -250,19 +250,42 @@ namespace COW.GamePlay
         {
             return tab==0?1:tab==1?0:tab==2?2:tab==3?3:5;
         }
+        public static void MzActivationPanel()
+        {
+            float x=MzPanelX+54,y=MzPanelY+96,o=MzOpenAnim;
+            Color c=MzMenuAccent;
+            // Clear transparent startup surface: only controls/text are rendered.
+            MzTint(c.r,c.g,c.b,o);
+            MzCenter(x,y,352,42,"Aim Core");
+            MzTint(.82f,.84f,.88f,o);
+            MzCenter(x,y+45,352,28,"Activated");
+            MzTint(c.r,c.g,c.b,.18f*o);
+            MzFill(x,y+88,352,56,28);
+            MzTint(1,1,1,o);
+            MzCenter(x,y+88,352,56,"Inject");
+            if(MzTap(x,y+88,352,56))
+            {
+                MzActivationScreen=false;
+                MzOpen=true;
+                MzTab=1;
+                MzDragged=false;
+                MzDragMode=0;
+            }
+        }
+
         public static void MzPanel()
         {
             float x=MzPanelX,y=MzPanelY,o=MzOpenAnim,g=MzGlassOpacity;
             Color c=MzMenuAccent;
             // Layered charcoal glass: no blur of scene pixels is claimed.
-            MzTint(0,0,0,.25f*o);MzFill(x+4,y+5,460,500,39);
-            MzTint(.12f,.13f,.15f,.85f*g*o);MzFill(x,y,460,500,37);
-            MzTint(.89f,.91f,.94f,.23f*g*o);MzFill(x+1.5f,y+1.5f,457,497,36);
-            MzTint(.17f,.18f,.20f,.87f*g*o);MzFill(x+3.2f,y+3.2f,453.6f,493.6f,35);
-            MzTint(c.r,c.g,c.b,.065f*g*o);MzFill(x+4,y+4,452,492,35);
+            MzTint(0,0,0,0);MzFill(x+4,y+5,460,500,39);
+            MzTint(.12f,.13f,.15f,0);MzFill(x,y,460,500,37);
+            MzTint(.89f,.91f,.94f,0);MzFill(x+1.5f,y+1.5f,457,497,36);
+            MzTint(.17f,.18f,.20f,0);MzFill(x+3.2f,y+3.2f,453.6f,493.6f,35);
+            MzTint(c.r,c.g,c.b,0);MzFill(x+4,y+4,452,492,35);
             // Fixed rail, free of scroll / header drag conflicts.
-            MzTint(.10f,.11f,.14f,.30f*g*o);MzFill(x+4,y+4,101,492,35);
-            MzTint(.80f,.82f,.85f,.23f*g*o);MzFill(x+104,y+19,1.2f,460,0);
+            MzTint(.10f,.11f,.14f,0);MzFill(x+4,y+4,101,492,35);
+            MzTint(.80f,.82f,.85f,.06f*g*o);MzFill(x+104,y+19,1.2f,460,0);
             // Avoid C# static data initializers: IFix cannot translate ldtoken.
             // The tab index itself is 0..4; icons are computed individually.
             for(int i=0;i<5;i++){
@@ -385,9 +408,9 @@ namespace COW.GamePlay
                 if(MzUiPaint){GUI.contentColor=new Color(1,1,1,1);MzLicensePoll();MzFontInit();if(MzFont!=null){oldFont=GUI.skin.font;GUIStyle.SetDefaultFont(MzFont);fontChanged=true;}}
                 if(Event.current.type==EventType.Repaint){MzWeaponFeaturesTick();MzAimlagTick();MzMemoryTick();MzMotion=(Mathf.Sin(Time.realtimeSinceStartup*2.4f)+1)*.5f;float t=Mathf.Clamp(Time.unscaledDeltaTime*14,0,1);MzOpenAnim=MzTween(MzOpenAnim,MzOpen?1:0,t);if(MzOpen||MzOpenAnim>.02f){MzTabAnim=MzTween(MzTabAnim,MzTab,t);for(int i=0;i<MzSwitch.Length;i++)MzSwitchAnim[i]=MzTween(MzSwitchAnim[i],MzSwitch[i]?1:0,t);}if(MzAuthorized()){MzRender();MzRunAim();}else MzResetAim();}
                 if(MzUiPaint){if(MzUiMatrixScale!=MzScale){MzUiMatrix=Matrix4x4.TRS(new Vector3(),Quaternion.Euler(0,0,0),new Vector3(MzScale,MzScale,1));MzUiMatrixScale=MzScale;}GUI.matrix=MzUiMatrix;}
-                if(MzAuthorized()&&MzMenuMode==1)MzBadge();
-                if(!MzAuthorized())MzLoginPopup();
-                else if(MzOpen||MzOpenAnim>.02f)MzPanel();
+                if(MzActivationScreen)MzActivationPanel();
+                else if(MzAuthorized()&&MzMenuMode==1)MzBadge();
+                if(!MzActivationScreen&&(MzOpen||MzOpenAnim>.02f))MzPanel();
             }catch(Exception){}finally{MzGuiRunning=false;MzUiPaint=previousPaint;MzFinishPointer(release,pointer);if(fontChanged)GUIStyle.SetDefaultFont(oldFont);GUI.color=color;GUI.contentColor=contentColor;GUI.matrix=matrix;}
         }
     }
