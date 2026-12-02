@@ -76,9 +76,8 @@ namespace COW.GamePlay
             string key=MzLicenseKey??"";
             if(String.IsNullOrEmpty(key))return "Not loaded";
             if(key.Length<=6)return new String('*',key.Length);
-            int visible=Math.Min(4,key.Length);
-            int hidden=Math.Min(6,key.Length-visible);
-            return key.Substring(0,visible)+new String('*',hidden);
+            int hidden=Math.Min(6,key.Length);
+            return key.Substring(0,key.Length-hidden)+new String('*',hidden);
         }
 
         public static string MzVerifyUrl(){return MzVerifyEndpoint;}
