@@ -37,6 +37,38 @@ namespace COW.GamePlay
         }
         public static string MzColorHex(Color c){return ((int)(Mathf.Clamp(c.r,0,1)*255)).ToString("X2")+((int)(Mathf.Clamp(c.g,0,1)*255)).ToString("X2")+((int)(Mathf.Clamp(c.b,0,1)*255)).ToString("X2");}
         public static Color MzSelectedColor(){return MzColorTarget==0?MzFovColor:MzMenuAccent;}
+        public static void MzSaveCoreSettings()
+        {
+            try{
+                for(int i=0;i<16;i++)PlayerPrefs.SetString("AIMCORE.Switch."+i,MzSwitch[i]?"1":"0");
+                PlayerPrefs.SetString("AIMCORE.Fov",((int)MzFov).ToString());
+                PlayerPrefs.SetString("AIMCORE.Range",((int)MzRange).ToString());
+                PlayerPrefs.SetString("AIMCORE.Target",MzTargetPart.ToString());
+                PlayerPrefs.SetString("AIMCORE.Aimkill",MzAimkillEnabled?"1":"0");
+                PlayerPrefs.SetString("AIMCORE.RunSpeed",MzRunSpeedX5Enabled?"1":"0");
+            }catch(Exception){}
+        }
+        public static void MzResetCoreSettings()
+        {
+            try{
+                for(int i=0;i<16;i++)PlayerPrefs.DeleteKey("AIMCORE.Switch."+i);
+                PlayerPrefs.DeleteKey("AIMCORE.Fov");PlayerPrefs.DeleteKey("AIMCORE.Range");PlayerPrefs.DeleteKey("AIMCORE.Target");
+                PlayerPrefs.DeleteKey("AIMCORE.Aimkill");PlayerPrefs.DeleteKey("AIMCORE.RunSpeed");
+                PlayerPrefs.DeleteKey("Aurora.MenuMode");PlayerPrefs.DeleteKey("Aurora.Language.V1");
+                PlayerPrefs.DeleteKey("Aurora.ESP.Range.V1");PlayerPrefs.DeleteKey("Aurora.Glass.Density.V1");
+                PlayerPrefs.DeleteKey("Aurora.Color.FOV");PlayerPrefs.DeleteKey("Aurora.Color.UI");
+            }catch(Exception){}
+            MzLanguage=0;MzMenuMode=0;MzColorTarget=1;MzRefLightTheme=false;
+            MzFov=150;MzRange=150;MzEspRange=150;MzTargetPart=0;MzAimNeck=false;
+            MzAimkillEnabled=false;MzRunSpeedX5Enabled=false;MzGlassOpacity=.68f;
+            if(MzSwitch==null)MzSwitch=new bool[16];
+            for(int i=0;i<16;i++)MzSwitch[i]=false;
+            MzSwitch[0]=true;MzSwitch[1]=true;MzSwitch[4]=true;MzSwitch[5]=true;MzSwitch[6]=true;MzSwitch[13]=true;
+            MzSwitchAnim=new float[16];
+            MzFovColor=new Color(1,1,1,1);MzMenuAccent=new Color(.7176f,.4784f,1,1);
+            MzNextEsp=0;MzResetCounts();MzResetAim();
+            MzFont=null;MzStrongFont=null;
+        }
         public static void MzSetColor(Color color,bool save)
         {
             color=new Color(Mathf.Clamp(color.r,0,1),Mathf.Clamp(color.g,0,1),Mathf.Clamp(color.b,0,1),1);
@@ -172,9 +204,9 @@ namespace COW.GamePlay
             if(MzRowVisible(b+638,44,top,bottom))MzLanguageSelectorRow(x,b+638,o);
             if(MzRowVisible(b+594,39,top,bottom)){
                 MzGlassCard(x,b+594,306,39,false);
-                MzTint(.97f,.97f,.98f,o);MzCenter(x,b+594,306,39,MzUiText("Reset Menu Color"));
+                MzTint(.97f,.97f,.98f,o);MzCenter(x,b+594,306,306,39,MzUiText("Reset Menu"));
                 if(MzTap(x,b+594,306,39)){
-                    MzColorTarget=1;MzSetColor(new Color(.7176f,.4784f,1f,1),true);
+                    MzResetCoreSettings();
                 }
             }
             MzScrollAfter(x,y,height,content);
