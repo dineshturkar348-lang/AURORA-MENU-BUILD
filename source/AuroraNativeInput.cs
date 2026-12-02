@@ -60,7 +60,9 @@ namespace COW.GamePlay
                 if(MzPointerCaptured)MzReleasePointer();
                 bool panel=modal&&new Rect(MzPanelX,MzPanelY,800,500).Contains(MzPointer);
                 bool badge=MzMenuMode==1&&new Rect(MzBubbleX-4,MzBubbleY-4,96,96).Contains(MzPointer);
-                if(!modal&&!badge)return false;
+                // Do not make the whole screen modal. A press outside the menu
+                // must continue to the game/other UI instead of freezing touch.
+                if(!panel&&!badge)return false;
                 int owner=GUIUtility.hotControl;
                 if(!modal&&owner!=0&&owner!=MzControlId)return false;
                 GUIUtility.hotControl=MzControlId;
@@ -89,7 +91,9 @@ namespace COW.GamePlay
         }
         public static void MzFinishPointer(bool release,bool pointer)
         {
-            if(pointer&&MzPointerCaptured&&Event.current!=null)Event.current.Use();
+            // Only individual controls consume their own events. Do not consume the
+            // entire pointer stream here; this was causing the right side of the
+            // screen to feel frozen while the menu was open.
             if(release)MzReleasePointer();
         }
         public static GUIStyle MzBadgeStyle;
