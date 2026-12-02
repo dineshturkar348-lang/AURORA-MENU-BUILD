@@ -360,10 +360,10 @@ namespace COW.GamePlay
 
         public static void MzLanguageSelectorRow(float x,float y,float o)
         {
-            MzTint(.115f,.133f,.16f,o);MzFill(x,y,314,44,8);
-            MzTint(.94f,.94f,.96f,o);MzText(x+15,y+8,176,MzUiText("Language"));
-            MzAccent(o);MzCenter(x+164,y+8,118,28,MzLanguageNames[MzLanguage]);
-            if(MzTap(x,y,314,44))MzChooseLanguage=!MzChooseLanguage;
+            MzTint(.115f,.133f,.16f,o);MzFill(x,y,620,44,8);
+            MzTint(.94f,.94f,.96f,o);MzText(x+15,y+8,360,MzUiText("Language"));
+            MzAccent(o);MzCenter(x+430,y+8,180,28,MzLanguageNames[MzLanguage]);
+            if(MzTap(x,y,620,44))MzChooseLanguage=!MzChooseLanguage;
         }
 
         public static void MzKeyPanel(float x,float y)
@@ -376,28 +376,28 @@ namespace COW.GamePlay
             MzScrollBefore(x,y,height,content);
             float top=y,bottom=y+height,offset=MzScroll[4];
             float row=y-offset;
-            if(MzRowVisible(row,28,top,bottom)){MzTint(.92f,.93f,.96f,o);MzText(x,row,314,MzUiText("Your subscription expires at"));}
+            if(MzRowVisible(row,28,top,bottom)){MzTint(.92f,.93f,.96f,o);MzText(x,row,620,MzUiText("Your subscription expires at"));}
             row=y+29-offset;
-            if(MzRowVisible(row,28,top,bottom)){MzAccent(o);MzText(x,row,314,MzExpiryUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss"));}
+            if(MzRowVisible(row,28,top,bottom)){MzAccent(o);MzText(x,row,620,MzExpiryUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss"));}
             row=y+61-offset;
-            if(MzRowVisible(row,28,top,bottom)){MzTint(.91f,.91f,.94f,o);MzText(x,row,314,MzUiText("Time remaining")+": "+MzCountdown());}
+            if(MzRowVisible(row,28,top,bottom)){MzTint(.91f,.91f,.94f,o);MzText(x,row,620,MzUiText("Time remaining")+": "+MzCountdown());}
             row=y+103-offset;
-            if(MzRowVisible(row,28,top,bottom)){MzTint(.90f,.91f,.95f,o);MzText(x,row,314,"AIM CORE build 1.4.0");}
+            if(MzRowVisible(row,28,top,bottom)){MzTint(.90f,.91f,.95f,o);MzText(x,row,620,"AIM CORE build 1.4.0");}
             row=y+132-offset;
-            if(MzRowVisible(row,28,top,bottom)){MzAccent(o);MzText(x,row,314,"Verified by AIM CORE server");}
+            if(MzRowVisible(row,28,top,bottom)){MzAccent(o);MzText(x,row,620,"Verified by AIM CORE server");}
             row=y+176-offset;
             if(MzRowVisible(row,44,top,bottom)){
-                MzTint(.115f,.133f,.16f,o);MzFill(x,row,314,44,8);
+                MzTint(.115f,.133f,.16f,o);MzFill(x,row,620,44,8);
                 MzFeedbackIcon(x+15,row+11,o);
-                MzTint(.94f,.94f,.96f,o);MzText(x+47,row+8,226,MzUiText("Feedback"));
-                if(MzTap(x,row,314,44))MzOpenFeedback();
+                MzTint(.94f,.94f,.96f,o);MzText(x+47,row+8,520,MzUiText("Feedback"));
+                if(MzTap(x,row,620,44))MzOpenFeedback();
             }
             row=y+228-offset;
             if(MzRowVisible(row,44,top,bottom)){
-                MzTint(.115f,.133f,.16f,o);MzFill(x,row,314,44,8);
+                MzTint(.115f,.133f,.16f,o);MzFill(x,row,620,44,8);
                 MzLogoutIcon(x+15,row+11,o);
-                MzTint(.94f,.94f,.96f,o);MzText(x+47,row+8,226,MzUiText("Logout"));
-                if(MzTap(x,row,314,44))MzLogout();
+                MzTint(.94f,.94f,.96f,o);MzText(x+47,row+8,520,MzUiText("Logout"));
+                if(MzTap(x,row,620,44))MzLogout();
             }
             row=y+276-offset;
             if(MzRowVisible(row,44,top,bottom))MzLanguageSelectorRow(x,row,o);
@@ -405,11 +405,11 @@ namespace COW.GamePlay
                 for(int i=0;i<8;i++){
                     row=y+328+i*40-offset;
                     if(!MzRowVisible(row,36,top,bottom))continue;
-                    MzTint(.10f,.12f,.15f,o);MzFill(x+12,row,290,36,8);
+                    MzTint(.10f,.12f,.15f,o);MzFill(x+12,row,608,36,8);
                     if(MzLanguage==i){MzAccent(o);MzFill(x+16,row+4,3,28,1.5f);}
-                    MzTint(.92f,.93f,.96f,o);MzText(x+28,row+4,226,MzLanguageNames[i]);
-                    MzRefCheck(x+262,row+3,MzLanguage==i);
-                    if(MzTap(x+12,row,290,36)){MzSetLanguage(i);MzChooseLanguage=false;}
+                    MzTint(.92f,.93f,.96f,o);MzText(x+28,row+4,500,MzLanguageNames[i]);
+                    MzRefCheck(x+570,row+3,MzLanguage==i);
+                    if(MzTap(x+12,row,608,36)){MzSetLanguage(i);MzChooseLanguage=false;}
                 }
             }
             MzScrollAfter(x,y,height,content);
