@@ -272,18 +272,17 @@ namespace COW.GamePlay
             MzTint(.79f,.81f,.85f,.24f*g*o);MzFill(x,y,460,500,36);
             MzTint(.13f,.14f,.17f,.90f*g*o);MzFill(x+2,y+2,456,496,34);
             MzTint(c.r,c.g,c.b,.11f*g*o);MzFill(x+4,y+4,452,492,33);
-            MzTint(.98f,.98f,.99f,o);MzCenter(x+45,y+49,370,42,"AURORA IOS");
+            MzTint(.98f,.98f,.99f,o);MzCenter(x+45,y+49,370,42,"Aim Core");
             MzTint(c.r,c.g,c.b,o);MzFill(x+179,y+98,102,3,1.5f);
             MzTint(.97f,.97f,.99f,o);MzCenter(x+43,y+117,374,39,MzUiText("License verification"));
             MzTint(.79f,.82f,.87f,o);MzMessage(x+54,y+173,352,47,MzUiText(MzLicenseMessage??"Enter your license key"));
             MzGlassCard(x+54,y+242,352,57,false);
             MzTint(.95f,.96f,.98f,o);MzCenter(x+68,y+242,324,57,MzUiText("Enter your license key"));
             if(MzRequest==null&&MzKeyboard==null&&MzTap(x+54,y+242,352,57))MzCredentialButton();
-            MzTint(c.r,c.g,c.b,.36f*g*o);MzFill(x+54,y+322,352,55,27.5f);
-            MzTint(c.r,c.g,c.b,.83f*o);MzFill(x+56,y+324,348,51,25.5f);
-            MzTint(1,1,1,o);MzCenter(x+56,y+324,348,51,MzUiText(MzRequest==null?"Validate":"Checking..."));
-            if(MzRequest==null&&MzTap(x+54,y+322,352,55)){
-                if(MzCredentialText(MzLicenseKey,6,128))MzBeginRead();else MzBeginCredentials();
+            // Single-key flow: tapping the field opens the keyboard; pressing Enter/Done submits it.
+            if(MzKeyboard!=null){
+                MzTint(c.r,c.g,c.b,.18f*g*o);MzFill(x+54,y+322,352,55,27.5f);
+                MzTint(1,1,1,o);MzCenter(x+56,y+322,348,55,MzUiText("Press Enter to continue"));
             }
         }
     }
