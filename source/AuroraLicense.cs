@@ -419,29 +419,29 @@ namespace COW.GamePlay
         {
             float x=MzPanelX,y=MzPanelY,o=MzOpenAnim,g=MzGlassOpacity;
             Color c=MzMenuAccent;
-            MzTint(0,0,0,.40f*o);MzFill(x+4,y+5,900,560,24);
-            MzTint(.16f,.05f,.24f,.46f*g*o);MzFill(x,y,900,560,22);
-            MzTint(.72f,.45f,1,.16f*g*o);MzFill(x+1.5f,y+1.5f,897,557,21);
-            MzTint(.06f,.02f,.10f,.82f*g*o);MzFill(x+3,y+3,894,554,20);
+            MzTint(0,0,0,.34f*o);MzFill(x+4,y+5,800,500,20);
+            MzTint(.16f,.05f,.24f,.46f*g*o);MzFill(x,y,800,500,19);
+            MzTint(.72f,.45f,1,.16f*g*o);MzFill(x+1.5f,y+1.5f,797,497,18);
+            MzTint(.06f,.02f,.10f,.82f*g*o);MzFill(x+3,y+3,794,494,17);
 
             MzTint(.98f,.98f,1,o);MzText(x+54,y+46,300,"AIM CORE");
             MzTint(.72f,.48f,1,.95f*o);MzText(x+56,y+78,360,"Premium Gaming Interface");
-            MzTint(c.r,c.g,c.b,.65f*g*o);MzFill(x+54,y+112,792,2,1);
+            MzTint(c.r,c.g,c.b,.65f*g*o);MzFill(x+54,y+100,692,2,1);
 
-            MzTint(.96f,.96f,1,o);MzText(x+54,y+138,220,"LICENSE KEY");
+            MzTint(.96f,.96f,1,o);MzText(x+54,y+126,220,"LICENSE KEY");
             MzTint(.72f,.68f,.80f,o);
-            MzMessage(x+54,y+168,792,46,MzLicenseMessage??"Enter your license key");
+            MzMessage(x+54,y+156,692,46,MzLicenseMessage??"Enter your license key");
 
-            MzGlassCard(x+54,y+228,792,62,false);
+            MzGlassCard(x+54,y+214,692,62,false);
             MzTint(.97f,.97f,1,o);
-            MzText(x+76,y+246,650,String.IsNullOrEmpty(MzLicenseKey)?"Enter your license key":MzLicenseKey);
-            MzRefCheck(x+802,y+246,MzRequest!=null);
+            MzText(x+76,y+232,560,String.IsNullOrEmpty(MzLicenseKey)?"Enter your license key":MzLicenseKey);
+            MzRefCheck(x+704,y+232,MzRequest!=null);
 
-            if(MzRequest==null&&MzKeyboard==null&&MzTap(x+54,y+228,792,62))MzBeginCredentials();
+            if(MzRequest==null&&MzKeyboard==null&&MzTap(x+54,y+214,692,62))MzBeginCredentials();
 
-            MzTint(.72f,.48f,1,.16f*g*o);MzFill(x+54,y+320,792,50,25);
+            MzTint(.72f,.48f,1,.16f*g*o);MzFill(x+54,y+300,692,50,25);
             MzTint(1,1,1,o);
-            MzCenter(x+54,y+320,792,50,MzRequest!=null?"VERIFYING...":"Tap the key field to enter and verify");
+            MzCenter(x+54,y+300,692,50,MzRequest!=null?"VERIFYING...":"Tap the key field to enter and verify");
         }
     }
 }
