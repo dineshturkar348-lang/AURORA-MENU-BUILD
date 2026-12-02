@@ -281,14 +281,25 @@ namespace COW.GamePlay
             float x=MzPanelX,y=MzPanelY,o=MzOpenAnim,g=MzGlassOpacity;
             Color c=MzMenuAccent;
             const float pw=800f,ph=500f,sw=140f;
+            MzStyles();
+            MzLabelStyle.normal.textColor=MzRefLightTheme?new Color(.08f,.08f,.10f,1):new Color(1,1,1,1);
+            MzCenterStyle.normal.textColor=MzRefLightTheme?new Color(.08f,.08f,.10f,1):new Color(1,1,1,1);
+            MzWrapStyle.normal.textColor=MzRefLightTheme?new Color(.08f,.08f,.10f,1):new Color(1,1,1,1);
 
-            MzTint(0,0,0,.34f*g*o);MzFill(x+4,y+5,pw,ph,20);
-            MzTint(.18f,.08f,.28f,.34f*g*o);MzFill(x,y,pw,ph,19);
-            MzTint(.72f,.45f,1,.16f*g*o);MzFill(x+1.5f,y+1.5f,pw-3,ph-3,18);
-            MzTint(.07f,.03f,.12f,.74f*g*o);MzFill(x+3,y+3,pw-6,ph-6,17);
+            if(MzRefLightTheme){
+                MzTint(0,0,0,.10f*g*o);MzFill(x+4,y+5,pw,ph,20);
+                MzTint(.94f,.95f,.97f,.92f*g*o);MzFill(x,y,pw,ph,19);
+                MzTint(c.r,c.g,c.b,.12f*g*o);MzFill(x+1.5f,y+1.5f,pw-3,ph-3,18);
+                MzTint(1,1,1,.92f*g*o);MzFill(x+3,y+3,pw-6,ph-6,17);
+            }else{
+                MzTint(0,0,0,.34f*g*o);MzFill(x+4,y+5,pw,ph,20);
+                MzTint(.18f,.08f,.28f,.34f*g*o);MzFill(x,y,pw,ph,19);
+                MzTint(.72f,.45f,1,.16f*g*o);MzFill(x+1.5f,y+1.5f,pw-3,ph-3,18);
+                MzTint(.07f,.03f,.12f,.74f*g*o);MzFill(x+3,y+3,pw-6,ph-6,17);
+            }
 
             // Compact five-item sidebar.
-            MzTint(.025f,.015f,.045f,.82f*g*o);MzFill(x+4,y+4,sw,ph-8,16);
+            MzTint(MzRefLightTheme?.90f:.025f,MzRefLightTheme?.91f:.015f,MzRefLightTheme?.93f:.045f,.82f*g*o);MzFill(x+4,y+4,sw,ph-8,16);
             MzTint(.80f,.82f,.85f,.08f*g*o);MzFill(x+sw+2,y+18,1f,ph-36,0);
 
             for(int i=0;i<5;i++){
