@@ -167,7 +167,7 @@ namespace COW.GamePlay
             MzResetAim();
             MzNextRefresh=0;
             if(clearSaved){
-                try{PlayerPrefs.DeleteKey(MzLicensePrefsKey);PlayerPrefs.Save();}catch(Exception){}
+                try{PlayerPrefs.DeleteKey(MzLicensePrefsKey);}catch(Exception){}
                 MzLicenseKey=null;
             }
         }
@@ -253,7 +253,7 @@ namespace COW.GamePlay
                 MzLicenseValid=true;
                 MzLicenseEverActive=true;
                 MzNextRefresh=Time.realtimeSinceStartup+30;
-                try{PlayerPrefs.SetString(MzLicensePrefsKey,MzLicenseKey);PlayerPrefs.Save();}catch(Exception){}
+                try{PlayerPrefs.SetString(MzLicensePrefsKey,MzLicenseKey);}catch(Exception){}
                 MzLicenseMessage="License verified";
                 MzActivationScreen=false;
                 MzOpen=true;
@@ -272,7 +272,7 @@ namespace COW.GamePlay
         public static void MzLogout()
         {
             if(MzRequest!=null){try{MzRequest.Dispose();}catch(Exception){}MzRequest=null;}
-            try{PlayerPrefs.DeleteKey(MzLicensePrefsKey);PlayerPrefs.Save();}catch(Exception){}
+            try{PlayerPrefs.DeleteKey(MzLicensePrefsKey);}catch(Exception){}
             MzLicenseKey=null;
             MzLicenseValid=false;
             MzLicenseEverActive=false;
