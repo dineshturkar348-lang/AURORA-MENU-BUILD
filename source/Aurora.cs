@@ -256,7 +256,7 @@ namespace COW.GamePlay
             Color c=MzMenuAccent;
             // Clear transparent startup surface: only controls/text are rendered.
             MzTint(c.r,c.g,c.b,o);
-            MzCenter(x,y,352,42,"Aim Core");
+            MzCenter(x,y,352,42,"AIM CORE");
             MzTint(.82f,.84f,.88f,o);
             MzCenter(x,y+45,352,28,"Activated");
             MzTint(c.r,c.g,c.b,.18f*o);
@@ -304,7 +304,9 @@ namespace COW.GamePlay
                     MzTint(.79f,.81f,.83f,.22f*g*o);MzFill(x+16,sy,73,73,36.5f);
                     MzTint(.29f,.31f,.34f,.73f*g*o);MzFill(x+17.5f,sy+1.5f,70,70,35);
                 }
-                MzGlassUiIcon(MzGlassTabIcon(i),x+29,sy+13,47,active?o:.86f*o);
+                MzGlassUiIcon(MzGlassTabIcon(i),x+35,sy+7,34,active?o:.78f*o);
+                MzTint(.96f,.96f,1,active?o:.78f*o);
+                MzCenter(x+17,sy+46,71,22,i==0?"AIMBOT":i==1?"VISUALS":i==2?"MISC":i==3?"TOOLS":"ACCOUNT");
                 if(MzTap(x+7,sy-6,94,87)){MzTab=i;MzDragged=false;}
             }
             int tab=MzTab<0||MzTab>=5?1:MzTab;
