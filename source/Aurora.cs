@@ -302,22 +302,21 @@ namespace COW.GamePlay
                 }
                 MzGlassUiIcon(MzGlassTabIcon(i),x+22,sy+14,26,active?o:.72f*o);
                 MzTint(.96f,.96f,1,active?o:.78f*o);
-                MzCenter(x+10,sy+42,116,22,i==0?"AIMBOT":i==1?"VISUALS":i==2?"MISC":i==3?"SETTINGS":"ACCOUNT");
+                MzCenter(x+52,sy+14,68,30,i==0?"AIMBOT":i==1?"VISUALS":i==2?"MISC":i==3?"SETTINGS":"ACCOUNT");
                 if(MzTap(x+6,sy-2,124,72)){MzTab=i;MzDragged=false;}
             }
 
             int tab=MzTab<0||MzTab>=5?0:MzTab;
 
-            // Draggable compact header.
-            MzGlassCard(x+156,y+10,360,52,false);
-            MzTint(c.r,c.g,c.b,.12f*g*o);MzFill(x+196,y+12,604,68,24);
-            MzGlassUiTintIcon(MzGlassTabIcon(tab),x+178,y+24,28,new Color(c.r,c.g,c.b,o));
+            // Dedicated top AIM CORE banner with separate control hitboxes.
+            MzGlassCard(x+156,y+10,620,52,false);
+            MzGlassUiTintIcon(MzGlassTabIcon(tab),x+174,y+22,28,new Color(c.r,c.g,c.b,o));
             MzTint(.97f,.97f,.98f,o);
-            MzText(x+218,y+14,430,"AIM CORE");
+            MzText(x+214,y+14,460,"AIM CORE");
             MzTint(.72f,.68f,.80f,.90f*o);
-            MzText(x+218,y+38,430,"Premium Gaming Interface");
+            MzText(x+214,y+38,430,"Premium Gaming Interface");
 
-            MzTint(.12f,.13f,.15f,.62f*o);MzFill(x+700,y+18,34,34,17);
+            MzTint(.12f,.13f,.15f,.72f*o);MzFill(x+700,y+18,34,34,17);
             MzGlassUiIcon(MzRefLightTheme?8:7,x+706,y+24,22,o);
             if(MzTap(x+694,y+13,48,44))MzRefLightTheme=!MzRefLightTheme;
 
@@ -325,7 +324,14 @@ namespace COW.GamePlay
             MzAccent(o);MzCenter(x+750,y+18,30,34,"X");
             if(MzTap(x+742,y+13,50,44)){MzOpen=false;MzDragMode=0;}
 
-            float cx=x+156,cy=y+84;
+            // License/key interface shown consistently on every tab.
+            MzTint(.10f,.06f,.15f,.88f*g*o);MzFill(x+156,y+68,620,38,9);
+            MzTint(c.r,c.g,c.b,.80f*o);MzText(x+170,y+73,48,"KEY");
+            MzTint(.94f,.94f,.97f,o);
+            string keyLabel=String.IsNullOrEmpty(MzLicenseKey)?"Not loaded":MzLicenseKey;
+            MzText(x+222,y+73,500,keyLabel);
+
+            float cx=x+156,cy=y+116;
             if(tab==0)MzAimbotList(cx,cy);
             else if(tab==1)MzEspList(cx,cy);
             else if(tab==2)MzMiscList(cx,cy);
