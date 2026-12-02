@@ -26,14 +26,14 @@ jobs:
         run: |
           node --version
           mono --version
-          csc -help | head -n 5
+          mono-csc --version
 
       - name: Build Assembly-CSharp patch bytes
         run: |
           chmod +x build-linux.sh
           ./build-linux.sh
 
-      - name: Verify output
+      - name: Verify patch artifact
         run: |
           test -s source/dist/Assembly-CSharp-patch.bytes
           test -s source/dist/SHA256SUMS.txt
@@ -50,3 +50,7 @@ jobs:
             source/dist/manifest.json
             source/dist/layout-report.json
           if-no-files-found: error
+
+      - name: Run quick validation
+        continue-on-error: true
+        run: node source/test.cjs --quick
