@@ -167,7 +167,7 @@ namespace COW.GamePlay
             if(MzRowVisible(b+466,22,top,bottom)){
                 MzTint(.77f,.78f,.81f,o);MzSmall(x+7,b+466,300,MzUiText("MENU MODE"));
             }
-            if(MzRowVisible(b+491,38,top,bottom))MzMenuModeRow(x,b+491,MzUiText("4 Finger x3"),MzMenuMode==0,0);
+            if(MzRowVisible(b+491,38,top,bottom))MzMenuModeRow(x,b+491,MzUiText("Four Finger 3X"),MzMenuMode==0,0);
             if(MzRowVisible(b+535,38,top,bottom))MzMenuModeRow(x,b+535,MzUiText("Toggle Button"),MzMenuMode==1,1);
             if(MzRowVisible(b+594,39,top,bottom)){
                 MzGlassCard(x,b+594,306,39,false);
