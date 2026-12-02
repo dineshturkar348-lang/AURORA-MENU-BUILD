@@ -18,7 +18,7 @@ namespace COW.GamePlay
             if(MzDragMode==8&&(e.type==EventType.MouseDrag||e.type==EventType.MouseUp)){
                 float delta=MzPointer.y-MzScrollDown;if(Math.Abs(delta)>6)MzDragged=true;
                 if(MzDragged){MzScrollTarget[tab]=Mathf.Clamp(MzScrollStart-delta,0,maximum);MzScroll[tab]=MzScrollTarget[tab];}
-                if(e.type==EventType.MouseUp){MzDragMode=0;if(MzDragged||!new Rect(x,y,292,height).Contains(MzPointer))e.Use();}else e.Use();
+                if(e.type==EventType.MouseUp){MzDragMode=0;if(MzDragged||!new Rect(x,y,620,height).Contains(MzPointer))e.Use();}else e.Use();
             }
             MzScrollTarget[tab]=Mathf.Clamp(MzScrollTarget[tab],0,maximum);
             if(MzUiPaint&&MzDragMode!=8)MzScroll[tab]=MzTween(MzScroll[tab],MzScrollTarget[tab],Mathf.Clamp(Time.unscaledDeltaTime*18,0,1));
@@ -27,7 +27,7 @@ namespace COW.GamePlay
         {
             var e=Event.current;int tab=MzTab;
             if(MzOpen&&MzDragMode==0&&e.type==EventType.MouseDown&&new Rect(x,y,292,height).Contains(MzPointer)){MzDragMode=8;MzScrollDown=MzPointer.y;MzScrollStart=MzScrollTarget[tab];MzDragged=false;e.Use();}
-            float maximum=content-height;if(maximum>0){float thumb=height*height/content;MzAccent(.15f*MzOpenAnim);MzFill(x+308,y,3,height,1.5f);MzAccent(.88f*MzOpenAnim);MzFill(x+308,y+(height-thumb)*MzScroll[tab]/maximum,3,thumb,1.5f);}
+            float maximum=content-height;if(maximum>0){float thumb=height*height/content;MzAccent(.15f*MzOpenAnim);MzFill(x+624,y,3,height,1.5f);MzAccent(.88f*MzOpenAnim);MzFill(x+624,y+(height-thumb)*MzScroll[tab]/maximum,3,thumb,1.5f);}
         }
         public static bool MzRowVisible(float y,float height,float top,float bottom){return y>=top&&y+height<=bottom;}
         public static void MzChanceSlider(float x,float y)
@@ -43,7 +43,7 @@ namespace COW.GamePlay
         public static void MzGlassEspSwitch(int id,float x,float y,string label)
         {
             MzRefCard(x,y,label,MzSwitch[id],false);
-            if(MzTap(x,y,298,56)){
+            if(MzTap(x,y,620,56)){
                 MzSwitch[id]=!MzSwitch[id];MzNextEsp=0;
                 if(id==2&&MzSwitch[id])MzSwitch[3]=false;
                 if(id==3&&MzSwitch[id])MzSwitch[2]=false;
@@ -82,7 +82,7 @@ namespace COW.GamePlay
                 MzTint(.97f,.97f,.98f,MzOpenAnim);MzText(x+20,at+14,178,MzUiText("Line Mode"));
                 MzTint(.97f,.97f,.98f,MzOpenAnim);
                 MzCenter(x+198,at+14,92,28,MzUiText(MzLineOrigin==2?"Top":"Bottom"));
-                if(MzTap(x,at,298,56))MzLineExpanded=!MzLineExpanded;
+                if(MzTap(x,at,620,56))MzLineExpanded=!MzLineExpanded;
             }
             if(MzLineExpanded){
                 for(int i=0;i<2;i++){
@@ -92,7 +92,7 @@ namespace COW.GamePlay
                     MzGlassCard(x+12,option,275,32,selected);
                     MzTint(.95f,.95f,.96f,MzOpenAnim);
                     MzText(x+25,option+2,170,MzUiText(i==0?"Bottom":"Top"));
-                    if(MzTap(x+12,option,275,32)){
+                    if(MzTap(x+12,option,596,32)){
                         MzLineOrigin=value;MzLineExpanded=false;MzNextEsp=0;
                     }
                 }
