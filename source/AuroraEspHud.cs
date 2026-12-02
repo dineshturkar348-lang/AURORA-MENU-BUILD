@@ -38,12 +38,14 @@ namespace COW.GamePlay
         {
             if(!MzEnemyCounterEnabled||!MzSwitch[0]||!MzCountValid)return;
             int total=MzPeople+MzBots;
-            float width=84,height=36,x=Screen.width*.5f-width*.5f,y=18;
+            float width=116,height=58,x=Screen.width*.5f-width*.5f,y=18;
             MzTint(0,0,0,.33f);MzFill(x+2,y+3,width,height,9);
             MzTint(.045f,.065f,.10f,.95f);MzFill(x,y,width,height,9);
-            MzTint(MzFovColor.r,MzFovColor.g,MzFovColor.b,1);MzFill(x+14,y+8,10,10,5);MzFill(x+11,y+20,16,10,5);
+            MzTint(MzFovColor.r,MzFovColor.g,MzFovColor.b,1);MzFill(x+18,y+8,10,10,5);MzFill(x+15,y+20,16,10,5);
             if(MzCountStyle==null){var style=new GUIStyle();style.fontSize=17;style.alignment=TextAnchor.MiddleCenter;style.normal.textColor=new Color(1,1,1,1);MzCountStyle=style;}
-            MzTint(1,1,1,1);GUI.Label(new Rect(x+31,y+4,40,28),total.ToString(),MzCountStyle);
+            MzTint(1,1,1,1);GUI.Label(new Rect(x+42,y+4,50,28),total.ToString(),MzCountStyle);
+            MzTint(MzFovColor.r,MzFovColor.g,MzFovColor.b,1);
+            GUI.Label(new Rect(x+8,y+32,width-16,20),"AIM CORE",MzCountStyle);
         }
 
     }
