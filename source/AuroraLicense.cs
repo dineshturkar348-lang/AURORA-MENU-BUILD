@@ -22,9 +22,9 @@ namespace COW.GamePlay
         public static DateTime MzExpiryUtc;
         public static float MzLastValidation;
 
-        private const string MzVerifyEndpoint="https://shafayauth.lovable.app/api/public/v1/verify-license";
-        private const string MzLicensePrefsKey="Aurora.OneKey.V1";
-        private const string MzProductIdentifier="aimcore";
+        private static readonly string MzVerifyEndpoint="https://shafayauth.lovable.app/api/public/v1/verify-license";
+        private static readonly string MzLicensePrefsKey="Aurora.OneKey.V1";
+        private static readonly string MzProductIdentifier="aimcore";
 
         public static string MzHash(string value)
         {
@@ -37,7 +37,7 @@ namespace COW.GamePlay
             try{
                 string id=SystemInfo.deviceUniqueIdentifier;
                 if(!String.IsNullOrEmpty(id)&&id!="unknown")return id;
-                string name=SystemInfo.deviceName;
+                string name=SystemInfo.deviceModel;
                 if(!String.IsNullOrEmpty(name))return MzHash(name);
             }catch(Exception){}
             return "unknown-device";
@@ -110,7 +110,11 @@ namespace COW.GamePlay
             string deviceId=MzDeviceId();
             string json="{\"key\":\""+MzJsonEscape(MzLicenseKey)+"\",\"device_id\":\""+MzJsonEscape(deviceId)+"\",\"product_identifier\":\""+MzProductIdentifier+"\"}";
             try{
-                var request=UnityWebRequest.Post(MzVerifyEndpoint,json,"application/json");
+                var request=new UnityWebRequest(MzVerifyEndpoint,"POST");
+                byte[] body=Encoding.UTF8.GetBytes(json);
+                request.uploadHandler=new UploadHandlerRaw(body);
+                request.downloadHandler=new DownloadHandlerBuffer();
+                request.SetRequestHeader("Content-Type","application/json");
                 request.SetRequestHeader("Cache-Control","no-store");
                 request.SetRequestHeader("Pragma","no-cache");
                 request.timeout=10;
@@ -296,7 +300,7 @@ namespace COW.GamePlay
             UnityWebRequest completed=MzRequest;
             MzRequest=null;
             try{
-                if(completed.isNetworkError||completed.isHttpError){
+                if(completed.isError){
                     MzLicenseValid=false;
                     MzLicenseMessage=String.IsNullOrEmpty(completed.error)?"Server verification failed":completed.error;
                     MzLeaseDeadline=0;
