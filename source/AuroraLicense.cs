@@ -370,7 +370,7 @@ namespace COW.GamePlay
             float extra=MzChooseLanguage?8*40+12:0;
             const float height=220f;
             float content=378f+extra;
-            MzScrollBefore(x,y,height,content);
+            
             float top=y,bottom=y+height,offset=MzScroll[4];
             float row=y-offset;
             if(MzRowVisible(row,28,top,bottom)){MzTint(.92f,.93f,.96f,o);MzText(x,row,314,MzUiText("Your subscription expires at"));}
@@ -409,7 +409,7 @@ namespace COW.GamePlay
                     if(MzTap(x+12,row,290,36)){MzSetLanguage(i);MzChooseLanguage=false;}
                 }
             }
-            MzScrollAfter(x,y,height,content);
+            
         }
 
         public static void MzLoginPopup()
@@ -421,8 +421,8 @@ namespace COW.GamePlay
             MzTint(.72f,.45f,1,.16f*g*o);MzFill(x+1.5f,y+1.5f,557,327,21);
             MzTint(.06f,.02f,.10f,.82f*g*o);MzFill(x+3,y+3,554,324,20);
 
-            MzTint(.98f,.98f,1,o);MzTitle(x+34,y+32,250,"AIM CORE");
-            MzTint(.72f,.48f,1,.95f*o);MzSmall(x+36,y+60,280,"Premium Gaming Interface");
+            MzTint(.98f,.98f,1,o);MzText(x+34,y+32,250,"AIM CORE");
+            MzTint(.72f,.48f,1,.95f*o);MzText(x+36,y+60,280,"Premium Gaming Interface");
             MzTint(c.r,c.g,c.b,.65f*g*o);MzFill(x+34,y+89,492,2,1);
 
             MzTint(.96f,.96f,1,o);MzText(x+34,y+108,180,"LICENSE KEY");
@@ -434,7 +434,7 @@ namespace COW.GamePlay
             MzText(x+51,y+195,390,String.IsNullOrEmpty(MzLicenseKey)?"Enter your license key":MzLicenseKey);
             MzRefCheck(x+478,y+194,MzRequest!=null);
 
-            if(MzRequest==null&&MzKeyboard==null&&MzTap(x+34,y+181,492,55))MzCredentialButton();
+            if(MzRequest==null&&MzKeyboard==null&&MzTap(x+34,y+181,492,55))MzBeginCredentials();
 
             MzTint(.72f,.48f,1,.16f*g*o);MzFill(x+34,y+254,492,40,20);
             MzTint(1,1,1,o);
