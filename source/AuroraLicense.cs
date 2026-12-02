@@ -418,12 +418,6 @@ namespace COW.GamePlay
             row+=52;
             if(MzRowVisible(row,44,top,bottom)){
                 MzTint(.115f,.133f,.16f,o);MzFill(x,row,620,44,8);
-                MzFeedbackIcon(x+15,row+11,o);
-                MzTint(.94f,.94f,.96f,o);MzText(x+47,row+8,520,MzUiText("Feedback"));
-                if(MzTap(x,row,620,44))MzOpenFeedback();
-            }
-            if(MzRowVisible(row,44,top,bottom)){
-                MzTint(.115f,.133f,.16f,o);MzFill(x,row,620,44,8);
                 MzLogoutIcon(x+15,row+11,o);
                 MzTint(.94f,.94f,.96f,o);MzText(x+47,row+8,520,MzUiText("Logout"));
                 if(MzTap(x,row,620,44))MzLogout();
