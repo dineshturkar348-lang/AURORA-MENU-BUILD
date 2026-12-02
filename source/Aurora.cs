@@ -315,9 +315,9 @@ namespace COW.GamePlay
             MzTint(c.r,c.g,c.b,.12f*g*o);MzFill(x+124,y+14,419,54,27);
             MzGlassUiTintIcon(MzGlassTabIcon(tab),x+135,y+25,28,new Color(c.r,c.g,c.b,o));
             MzTint(.97f,.97f,.98f,o);
-            MzTitle(x+174,y+19,190,"AIM CORE");
+            MzText(x+174,y+19,190,"AIM CORE");
             MzTint(.72f,.68f,.80f,.90f*o);
-            MzSmall(x+174,y+42,220,"Premium Gaming Interface");
+            MzText(x+174,y+42,220,"Premium Gaming Interface");
 
             MzTint(.12f,.13f,.15f,.62f*o);MzFill(x+474,y+21,36,36,18);
             MzGlassUiIcon(MzRefLightTheme?8:7,x+480,y+27,24,o);
