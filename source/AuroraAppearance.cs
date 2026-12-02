@@ -73,7 +73,7 @@ namespace COW.GamePlay
         public static void MzTitle(float x,float y,float w,string text)
         {
             if(!MzUiPaint)return;
-            if(text=="Aurora X Ceo 𝒅𝒐𝒏𝒒 𝒏𝒉𝒂𝒕"&&MzBrandTitle(x,y,w))return;
+
             if(MzTitleStyle==null){var style=new GUIStyle();style.fontSize=19;style.wordWrap=false;style.alignment=TextAnchor.MiddleLeft;style.normal.textColor=new Color(1,1,1,1);MzTitleStyle=style;}MzStrongLabel(new Rect(x,y,w,32),MzUiText(text),MzTitleStyle);
         }
         public static void MzSmall(float x,float y,float w,string text)
