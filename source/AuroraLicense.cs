@@ -412,36 +412,36 @@ namespace COW.GamePlay
                     if(MzTap(x+12,row,290,36)){MzSetLanguage(i);MzChooseLanguage=false;}
                 }
             }
-            
+            MzScrollAfter(x,y,height,content);
         }
 
         public static void MzLoginPopup()
         {
             float x=MzPanelX,y=MzPanelY,o=MzOpenAnim,g=MzGlassOpacity;
             Color c=MzMenuAccent;
-            MzTint(0,0,0,.40f*o);MzFill(x+4,y+5,560,330,24);
-            MzTint(.16f,.05f,.24f,.46f*g*o);MzFill(x,y,560,330,22);
-            MzTint(.72f,.45f,1,.16f*g*o);MzFill(x+1.5f,y+1.5f,557,327,21);
-            MzTint(.06f,.02f,.10f,.82f*g*o);MzFill(x+3,y+3,554,324,20);
+            MzTint(0,0,0,.40f*o);MzFill(x+4,y+5,900,560,24);
+            MzTint(.16f,.05f,.24f,.46f*g*o);MzFill(x,y,900,560,22);
+            MzTint(.72f,.45f,1,.16f*g*o);MzFill(x+1.5f,y+1.5f,897,557,21);
+            MzTint(.06f,.02f,.10f,.82f*g*o);MzFill(x+3,y+3,894,554,20);
 
-            MzTint(.98f,.98f,1,o);MzText(x+34,y+32,250,"AIM CORE");
-            MzTint(.72f,.48f,1,.95f*o);MzText(x+36,y+60,280,"Premium Gaming Interface");
-            MzTint(c.r,c.g,c.b,.65f*g*o);MzFill(x+34,y+89,492,2,1);
+            MzTint(.98f,.98f,1,o);MzText(x+54,y+46,300,"AIM CORE");
+            MzTint(.72f,.48f,1,.95f*o);MzText(x+56,y+78,360,"Premium Gaming Interface");
+            MzTint(c.r,c.g,c.b,.65f*g*o);MzFill(x+54,y+112,792,2,1);
 
-            MzTint(.96f,.96f,1,o);MzText(x+34,y+108,180,"LICENSE KEY");
+            MzTint(.96f,.96f,1,o);MzText(x+54,y+138,220,"LICENSE KEY");
             MzTint(.72f,.68f,.80f,o);
-            MzMessage(x+34,y+134,492,38,MzLicenseMessage??"Enter your license key");
+            MzMessage(x+54,y+168,792,46,MzLicenseMessage??"Enter your license key");
 
-            MzGlassCard(x+34,y+181,492,55,false);
+            MzGlassCard(x+54,y+228,792,62,false);
             MzTint(.97f,.97f,1,o);
-            MzText(x+51,y+195,390,String.IsNullOrEmpty(MzLicenseKey)?"Enter your license key":MzLicenseKey);
-            MzRefCheck(x+478,y+194,MzRequest!=null);
+            MzText(x+76,y+246,650,String.IsNullOrEmpty(MzLicenseKey)?"Enter your license key":MzLicenseKey);
+            MzRefCheck(x+802,y+246,MzRequest!=null);
 
-            if(MzRequest==null&&MzKeyboard==null&&MzTap(x+34,y+181,492,55))MzBeginCredentials();
+            if(MzRequest==null&&MzKeyboard==null&&MzTap(x+54,y+228,792,62))MzBeginCredentials();
 
-            MzTint(.72f,.48f,1,.16f*g*o);MzFill(x+34,y+254,492,40,20);
+            MzTint(.72f,.48f,1,.16f*g*o);MzFill(x+54,y+320,792,50,25);
             MzTint(1,1,1,o);
-            MzCenter(x+34,y+254,492,40,MzRequest!=null?"VERIFYING...":"Tap the key field to enter and verify");
+            MzCenter(x+54,y+320,792,50,MzRequest!=null?"VERIFYING...":"Tap the key field to enter and verify");
         }
     }
 }
