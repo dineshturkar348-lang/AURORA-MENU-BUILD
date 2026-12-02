@@ -2,6 +2,9 @@
 namespace UnityEngine.Profiling {public sealed class Profiler {public static long GetMonoUsedSizeLong(){return 0;}}}
 namespace UnityEngine
 {
+    public enum RuntimeInitializeLoadType { AfterSceneLoad=0, BeforeSceneLoad=1, AfterAssembliesLoaded=2, BeforeSplashScreen=3, SubsystemRegistration=4 }
+    [AttributeUsage(AttributeTargets.Method,AllowMultiple=false)] public sealed class RuntimeInitializeOnLoadMethodAttribute : Attribute { public RuntimeInitializeOnLoadMethodAttribute(){} public RuntimeInitializeOnLoadMethodAttribute(RuntimeInitializeLoadType loadType){} }
+
     public class Object {public string name {get;set;}public static bool operator ==(Object a,Object b){return ReferenceEquals(a,b);}public static bool operator !=(Object a,Object b){return !ReferenceEquals(a,b);}public override bool Equals(object o){return ReferenceEquals(this,o);}public override int GetHashCode(){return base.GetHashCode();}public static void DontDestroyOnLoad(Object o){}public static void Destroy(Object o){} }
     public class Component:Object {public GameObject gameObject {get;set;}public Transform transform {get{return gameObject.transform;}}}
     public class GameObject:Object {public GameObject(string n){name=n;}public Transform transform {get{return null;}}public int layer {get{return 0;}}public Component[] GetComponentsInChildren(Type type,bool includeInactive){return null;}public bool activeInHierarchy {get{return true;}}public static GameObject Find(string n){return null;}public Component GetComponent(Type t){return null;}public Component AddComponent(Type t){return null;}}
