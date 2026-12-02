@@ -313,7 +313,8 @@ namespace COW.GamePlay
                 }
                 MzGlassUiIcon(MzGlassTabIcon(i),x+22,sy+14,26,active?o:.72f*o);
                 MzTint(.96f,.96f,1,active?o:.78f*o);
-                string tabLabel=i==0?"AIMBOT":i==1?"VISUALS":i==2?"MISC":i==3?"SETTINGS":"ACCOUNT";\n                MzCenter(x+52,sy+14,68,30,MzUiText(tabLabel));
+                string tabLabel=i==0?"AIMBOT":i==1?"VISUALS":i==2?"MISC":i==3?"SETTINGS":"ACCOUNT";
+                MzCenter(x+52,sy+14,68,30,MzUiText(tabLabel));
                 if(MzTap(x+6,sy-2,124,72)){if(MzAuthorized()){MzTab=i;MzDragged=false;}else{MzDragged=false;MzLicenseMessage=String.IsNullOrEmpty(MzLicenseKey)?"Enter your license key":"Verifying saved license...";}}
             }
 
