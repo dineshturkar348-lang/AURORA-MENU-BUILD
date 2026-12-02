@@ -379,51 +379,63 @@ namespace COW.GamePlay
         {
             float o=MzOpenAnim;
             if(!MzAuthorized()){MzLoginPopup();return;}
-            float extra=MzChooseLanguage?8*40+12:0;
+
+            // Compact Account layout: keep the important license details visible
+            // inside the fixed Account viewport without requiring a large scroll.
             const float height=400f;
-            // Account contains the original lower options (Feedback + Logout) and the optional language list.
-            // Give the scroll view enough content height to actually reach those rows.
-            float content=642f+extra;
+            const float content=340f;
             MzScrollBefore(x,y,height,content);
+
             float top=y,bottom=y+height,offset=MzScroll[4];
-            float row=y-offset;
-            if(MzRowVisible(row,28,top,bottom)){MzTint(.92f,.93f,.96f,o);MzText(x,row,620,MzUiText("Your subscription expires at"));}
-            row=y+29-offset;
-            if(MzRowVisible(row,28,top,bottom)){MzAccent(o);MzText(x,row,620,MzExpiryUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss"));}
-            row=y+61-offset;
-            if(MzRowVisible(row,28,top,bottom)){MzTint(.91f,.91f,.94f,o);MzText(x,row,620,MzUiText("Time remaining")+": "+MzCountdown());}
-            row=y+103-offset;
-            if(MzRowVisible(row,28,top,bottom)){MzTint(.90f,.91f,.95f,o);MzText(x,row,620,MzUiText("AIM CORE build 1.4.0"));}
-            row=y+132-offset;
-            if(MzRowVisible(row,28,top,bottom)){MzAccent(o);MzText(x,row,620,MzUiText("Verified by AIM CORE server"));}
-            // Keep language directly inside the visible Account area.
-            row=y+166-offset;
-            if(MzRowVisible(row,44,top,bottom))MzLanguageSelectorRow(x,row,o);
-            if(MzChooseLanguage){
-                for(int i=0;i<8;i++){
-                    row=y+214+i*40-offset;
-                    if(!MzRowVisible(row,36,top,bottom))continue;
-                    MzTint(.10f,.12f,.15f,o);MzFill(x+12,row,608,36,8);
-                    if(MzLanguage==i){MzAccent(o);MzFill(x+16,row+4,3,28,1.5f);}
-                    MzTint(.92f,.93f,.96f,o);MzText(x+28,row+4,500,MzLanguageNames[i]);
-                    MzRefCheck(x+570,row+3,MzLanguage==i);
-                    if(MzTap(x+12,row,608,36)){MzSetLanguage(i);MzChooseLanguage=false;}
-                }
+
+            // Live license timer.
+            float row=y+8-offset;
+            if(MzRowVisible(row,62,top,bottom)){
+                MzGlassCard(x,row,620,62,true);
+                MzTint(.97f,.97f,1,o);
+                MzText(x+20,row+7,120,MzUiText("KEY"));
+                MzAccent(o);
+                MzText(x+20,row+32,560,MzMaskedLicense());
             }
-            row=y+214+8*40-offset;
-            if(MzRowVisible(row,44,top,bottom)){
-                MzTint(.115f,.133f,.16f,o);MzFill(x,row,620,44,8);
-                MzFeedbackIcon(x+15,row+11,o);
-                MzTint(.94f,.94f,.96f,o);MzText(x+47,row+8,520,MzUiText("Feedback"));
-                if(MzTap(x,row,620,44))MzOpenFeedback();
+
+            // Expiry + continuously updating countdown.
+            row=y+82-offset;
+            if(MzRowVisible(row,62,top,bottom)){
+                MzGlassCard(x,row,620,62,false);
+                MzTint(.94f,.95f,.98f,o);
+                MzText(x+20,row+7,250,MzUiText("KEY TIMER"));
+                MzAccent(o);
+                MzText(x+20,row+32,560,MzCountdown());
             }
-            row+=52;
-            if(MzRowVisible(row,44,top,bottom)){
-                MzTint(.115f,.133f,.16f,o);MzFill(x,row,620,44,8);
-                MzLogoutIcon(x+15,row+11,o);
-                MzTint(.94f,.94f,.96f,o);MzText(x+47,row+8,520,MzUiText("Logout"));
-                if(MzTap(x,row,620,44))MzLogout();
+
+            // Build/version information.
+            row=y+156-offset;
+            if(MzRowVisible(row,50,top,bottom)){
+                MzGlassCard(x,row,620,50,false);
+                MzTint(.94f,.95f,.98f,o);
+                MzText(x+20,row+11,430,MzUiText("VERSION"));
+                MzAccent(o);
+                MzText(x+455,row+11,140,"1.4.0");
             }
+
+            // Feedback opens the existing AIM CORE feedback URL.
+            row=y+218-offset;
+            if(MzRowVisible(row,50,top,bottom)){
+                MzTint(.115f,.133f,.16f,o);MzFill(x,row,620,50,10);
+                MzFeedbackIcon(x+18,row+14,o);
+                MzTint(.94f,.94f,.96f,o);MzText(x+55,row+11,520,MzUiText("Feedback"));
+                if(MzTap(x,row,620,50))MzOpenFeedback();
+            }
+
+            // Sign out clears the license/session and returns to the key screen.
+            row=y+280-offset;
+            if(MzRowVisible(row,50,top,bottom)){
+                MzTint(.115f,.133f,.16f,o);MzFill(x,row,620,50,10);
+                MzLogoutIcon(x+18,row+14,o);
+                MzTint(.94f,.94f,.96f,o);MzText(x+55,row+11,520,MzUiText("Sign Out"));
+                if(MzTap(x,row,620,50))MzLogout();
+            }
+
             MzScrollAfter(x,y,height,content);
         }
 
