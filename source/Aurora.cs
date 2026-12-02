@@ -122,7 +122,7 @@ namespace COW.GamePlay
         public static void MzDrag()
         {
             var e=Event.current;Vector2 p=MzPointer;
-            if(e.type==EventType.MouseDown&&MzDragMode==0){bool panel=MzOpen&&new Rect(MzPanelX,MzPanelY,800,500).Contains(p);if(MzMenuMode==1&&!panel&&new Rect(MzBubbleX-4,MzBubbleY-4,96,96).Contains(p)){MzDragMode=1;MzDragDX=p.x-MzBubbleX;MzDragDY=p.y-MzBubbleY;}else if(MzOpen&&new Rect(MzPanelX+156,MzPanelY,630,78).Contains(p)){MzDragMode=2;MzDragDX=p.x-MzPanelX;MzDragDY=p.y-MzPanelY;}if(MzDragMode>0){MzDownX=p.x;MzDownY=p.y;MzDragged=false;e.Use();}}
+            if(e.type==EventType.MouseDown&&MzDragMode==0){bool panel=MzOpen&&new Rect(MzPanelX,MzPanelY,800,500).Contains(p);if(MzMenuMode==1&&!panel&&new Rect(MzBubbleX-4,MzBubbleY-4,96,96).Contains(p)){MzDragMode=1;MzDragDX=p.x-MzBubbleX;MzDragDY=p.y-MzBubbleY;}else if(MzOpen&&new Rect(MzPanelX+156,MzPanelY,530,78).Contains(p)){MzDragMode=2;MzDragDX=p.x-MzPanelX;MzDragDY=p.y-MzPanelY;}if(MzDragMode>0){MzDownX=p.x;MzDownY=p.y;MzDragged=false;e.Use();}}
             if((MzDragMode==1||MzDragMode==2)&&(e.type==EventType.MouseDrag||e.type==EventType.MouseUp)){float dx=p.x-MzDownX,dy=p.y-MzDownY;if(dx*dx+dy*dy>36)MzDragged=true;if(MzDragged){if(MzDragMode==1){MzBubbleX=Mathf.Clamp(p.x-MzDragDX,4,Screen.width/MzScale-92);MzBubbleY=Mathf.Clamp(p.y-MzDragDY,4,Screen.height/MzScale-92);}else{MzPanelX=Mathf.Clamp(p.x-MzDragDX,4,Screen.width/MzScale-800);MzPanelY=Mathf.Clamp(p.y-MzDragDY,4,Screen.height/MzScale-500);}}if(e.type==EventType.MouseUp){if(MzDragMode==1&&!MzDragged){MzOpen=!MzOpen;}MzDragMode=0;}e.Use();}
         }
         // Reference skin: charcoal background, coral actions, quiet typography.
@@ -313,9 +313,9 @@ namespace COW.GamePlay
             MzTint(c.r,c.g,c.b,.12f*g*o);MzFill(x+196,y+12,604,68,24);
             MzGlassUiTintIcon(MzGlassTabIcon(tab),x+178,y+24,28,new Color(c.r,c.g,c.b,o));
             MzTint(.97f,.97f,.98f,o);
-            MzText(x+218,y+17,260,"AIM CORE");
+            MzText(x+218,y+14,430,"AIM CORE");
             MzTint(.72f,.68f,.80f,.90f*o);
-            MzText(x+218,y+41,300,"Premium Gaming Interface");
+            MzText(x+218,y+38,430,"Premium Gaming Interface");
 
             MzTint(.12f,.13f,.15f,.62f*o);MzFill(x+700,y+18,34,34,17);
             MzGlassUiIcon(MzRefLightTheme?8:7,x+706,y+24,22,o);
@@ -396,7 +396,7 @@ namespace COW.GamePlay
             if(MzNoReloadEnabled||MzRapidEnabled){if(MzRowVisible(p,26,top,bottom))MzWeaponFeatureStatus(x,p);p+=26;}
             if(MzRowVisible(p,40,top,bottom)){
                 MzRowVisual(x,p,MzNoRecoilEnabled?1:0,MzUiText("No recoil"),0);
-                if(MzTap(x,p,292,40))MzNoRecoilEnabled=!MzNoRecoilEnabled;
+                if(MzTap(x,p,620,40))MzNoRecoilEnabled=!MzNoRecoilEnabled;
             }
             p+=48;
             MzScrollAfter(x,y,height,content);
