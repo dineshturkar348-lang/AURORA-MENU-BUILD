@@ -71,6 +71,16 @@ namespace COW.GamePlay
 
         public static bool MzAuthorized(){return MzLicenseValid;}
 
+        public static string MzMaskedLicense()
+        {
+            string key=MzLicenseKey??"";
+            if(String.IsNullOrEmpty(key))return "Not loaded";
+            if(key.Length<=6)return new String('*',key.Length);
+            int visible=Math.Min(4,key.Length);
+            int hidden=Math.Min(6,key.Length-visible);
+            return key.Substring(0,visible)+new String('*',hidden);
+        }
+
         public static string MzVerifyUrl(){return MzVerifyEndpoint;}
         public static string MzLicenseOrigin(){return MzVerifyEndpoint;}
         public static string MzKeyUrl(){return MzVerifyEndpoint;}
