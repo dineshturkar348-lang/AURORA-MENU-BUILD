@@ -58,7 +58,7 @@ namespace COW.GamePlay
             bool modal=MzOpen;
             if(type==EventType.MouseDown){
                 if(MzPointerCaptured)MzReleasePointer();
-                bool panel=modal&&new Rect(MzPanelX,MzPanelY,460,500).Contains(MzPointer);
+                bool panel=modal&&new Rect(MzPanelX,MzPanelY,800,500).Contains(MzPointer);
                 bool badge=MzMenuMode==1&&new Rect(MzBubbleX-4,MzBubbleY-4,96,96).Contains(MzPointer);
                 if(!modal&&!badge)return false;
                 int owner=GUIUtility.hotControl;
