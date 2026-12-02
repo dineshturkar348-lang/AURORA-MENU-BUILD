@@ -27,6 +27,7 @@ jobs:
           node --version
           mono --version
           mono-csc --version
+          test -x "$(command -v mono-csc)"
 
       - name: Build Assembly-CSharp patch bytes
         run: |
