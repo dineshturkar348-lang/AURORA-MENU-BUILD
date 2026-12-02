@@ -48,7 +48,7 @@ namespace COW.GamePlay
             else MzCountStyle.fontSize=20;
             MzTint(1,1,1,1);GUI.Label(new Rect(x+45,y+6,70,30),total.ToString(),MzCountStyle);
             MzTint(MzFovColor.r,MzFovColor.g,MzFovColor.b,1);
-            GUI.Label(new Rect(x+8,y+39,width-16,24),"AIM CORE",MzCountStyle);
+            GUI.Label(new Rect(x+8,y+38,width-16,24),"ENEMY ACCOUNT",MzCountStyle);
         }
 
     }
