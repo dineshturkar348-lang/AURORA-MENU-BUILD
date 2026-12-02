@@ -7,7 +7,7 @@ namespace COW.GamePlay
         public static int MzControlId;
         public static bool MzPointerCaptured,MzPressValid;
         public static float MzPressX,MzPressY;
-        // AURORA V19.1: restore menu-mode support for legacy IFix builds.
+        // AURORA V19.1: three-finger, three-tap menu gesture for legacy IFix builds.
         // Reflection avoids a compile-time dependency on InputLegacyModule.
         public static System.Reflection.MethodInfo MzTouchCountMethod,MzTouchGetMethod,MzTouchPhaseMethod;
         public static bool MzTouchApiChecked;
@@ -34,7 +34,7 @@ namespace COW.GamePlay
                 }
                 if(MzTouchCountMethod==null||MzTouchGetMethod==null||MzTouchPhaseMethod==null)return;
                 int count=Convert.ToInt32(MzTouchCountMethod.Invoke(null,null));
-                if(count>=4){
+                if(count>=3){
                     bool began=false;
                     for(int i=0;i<count;i++){
                         object touch=MzTouchGetMethod.Invoke(null,new object[]{i});
