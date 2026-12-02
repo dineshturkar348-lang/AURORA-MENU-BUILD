@@ -24,24 +24,19 @@ namespace COW.GamePlay
         public static string MzHash(string value){byte[] digest=SHA256.Create().ComputeHash(Encoding.UTF8.GetBytes(value));return BitConverter.ToString(digest).Replace("-","").ToLowerInvariant();}
         public static void MzLicenseInit()
         {
-            MzLanguageInit();MzLicenseValid=false;MzLeaseDeadline=0;MzExitRequested=false;
-            // Hash the OS/Unity vendor-scoped device identifier. Never send raw IDFV.
-            // No random fallback: changing a generated value would bypass 1-device binding.
-            MzDeviceHash=null;
-            try{
-                string id=SystemInfo.deviceUniqueIdentifier;
-                if(!String.IsNullOrEmpty(id)&&id!="n/a"&&id!="unknown")
-                    MzDeviceHash=MzHash("aurora-ios-hwid-v11:"+id);
-            }catch(Exception){}
+            MzLanguageInit();MzExitRequested=false;MzRequest=null;
             MzLicenseKey=PlayerPrefs.GetString("Aurora.OneKey.V1","");
-            MzLicenseMessage=MzHex(MzDeviceHash)?"Enter your license key":"Device ID unavailable; contact support";
-            if(MzHex(MzDeviceHash)&&MzCredentialText(MzLicenseKey,6,128))MzBeginRead();
+            MzLicenseValid=MzCredentialText(MzLicenseKey,6,128);
+            MzLicenseEverActive=MzLicenseValid;
+            MzLicenseMessage=MzLicenseValid?"Ready":"Enter your license key";
+            MzLastValidation=Time.realtimeSinceStartup;
+            MzLeaseDeadline=Time.realtimeSinceStartup+315360000f;
         }
         public static bool MzHex(string s){if(s==null||s.Length!=64)return false;for(int i=0;i<s.Length;i++){char c=s[i];if(!(c>='0'&&c<='9')&&!(c>='a'&&c<='f'))return false;}return true;}
-        // Fail closed on expiry and on validation outages; do not trust the UI toggle.
+        // Local-only key gate. No remote license API, device binding, expiry, or online refresh.
         public static bool MzAuthorized()
         {
-            return MzLicenseValid&&Time.realtimeSinceStartup<MzLeaseDeadline&&Time.realtimeSinceStartup<MzLastValidation+90f;
+            return MzLicenseValid&&MzCredentialText(MzLicenseKey,6,128);
         }
         public static string MzLicenseOrigin(){return "https://license.auroraios.online";}
         public static string MzKeyUrl(){return MzLicenseOrigin()+"/v1/validate";}
@@ -56,16 +51,17 @@ namespace COW.GamePlay
         }
         public static void MzBeginRead()
         {
-            if(MzRequest!=null||!MzCredentialText(MzLicenseKey,6,128))return;
-            if(!MzHex(MzDeviceHash)){MzReject("Device ID unavailable; contact support");return;}
-            // Same key entered on website and in-game; backend enforces 1 iOS device.
-            // Admin credentials stay in VPS gateway, never embedded in this payload.
-            string safeKey=MzLicenseKey.Replace("\\","\\\\").Replace("\"","\\\"");
-            string body="{\"key\":\""+safeKey+"\",\"device_hash\":\""+MzDeviceHash+"\"}";
-            var request=UnityWebRequest.Put(MzKeyUrl(),Encoding.UTF8.GetBytes(body));request.method="POST";
-            request.SetRequestHeader("Content-Type","application/json");MzLicenseMessage="Validating license...";
-            MzStartRequest(request,1);
+            if(!MzCredentialText(MzLicenseKey,6,128))return;
+            PlayerPrefs.SetString("Aurora.OneKey.V1",MzLicenseKey);
+            PlayerPrefs.Save();
+            MzLicenseValid=true;
+            MzLicenseEverActive=true;
+            MzLicenseMessage="Ready";
+            MzLastValidation=Time.realtimeSinceStartup;
+            MzLeaseDeadline=Time.realtimeSinceStartup+315360000f;
+            MzNextRefresh=Time.realtimeSinceStartup+315360000f;
         }
+
         public static bool MzMissing(JSONNode n){return System.Object.ReferenceEquals(n,null)||n.IsNull||n.Tag==JSONNodeType.None;}
         public static void MzReject(string message)
         {
@@ -158,29 +154,10 @@ namespace COW.GamePlay
         public static void MzLicensePoll()
         {
             MzCredentialPoll();
-            try{
-                var request=MzRequest;
-                if(request!=null&&request.isDone){
-                    bool validOrigin=MzValidLicenseUrl(request.url);long code=request.responseCode;
-                    string error=request.error;string data=request.downloadHandler==null?null:request.downloadHandler.text;
-                    MzRequest=null;request.Dispose();
-                    if(!validOrigin){MzReject("Invalid license endpoint");}
-                    else if(code==502||code==503||code==504){MzReject("License gateway unavailable or API credentials invalid");}
-                    else if(code!=200||error!=null||data==null){MzReject("Cannot validate license online (HTTP "+code.ToString()+")");}
-                    else MzAcceptValidation(data);
-                }
-                if(MzLicenseValid&&Time.realtimeSinceStartup>=MzLeaseDeadline){
-                    MzDenyLicense("License expired");
-                }else if(MzLicenseValid&&Time.realtimeSinceStartup>=MzLastValidation+90f){
-                    MzReject("Cannot validate license online");
-                }
-                if(MzRequest==null&&MzCredentialText(MzLicenseKey,6,128)&&!MzExitRequested&&
-                    Time.realtimeSinceStartup>=MzNextRefresh)MzBeginRead();
-                // A connection error denies gameplay, but does not force quit a paid
-                // user's game. A definite revoke/expiry does force logout/quit.
-                if(MzLicenseEverActive&&!MzAuthorized())MzRestoreSilent();
-            }catch(Exception){MzReject("License check failed");}
+            // Intentionally offline: there is no license server/API request.
+            if(MzCredentialText(MzLicenseKey,6,128))MzLicenseValid=true;
         }
+
         public static string MzCountdown()
         {
             double seconds=(MzExpiryUtc-DateTime.UtcNow).TotalSeconds;
