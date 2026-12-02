@@ -26,19 +26,19 @@ namespace COW.GamePlay
         public static void MzScrollAfter(float x,float y,float height,float content)
         {
             var e=Event.current;int tab=MzTab;
-            if(MzOpen&&MzDragMode==0&&e.type==EventType.MouseDown&&new Rect(x,y,292,height).Contains(MzPointer)){MzDragMode=8;MzScrollDown=MzPointer.y;MzScrollStart=MzScrollTarget[tab];MzDragged=false;e.Use();}
+            if(MzOpen&&MzDragMode==0&&e.type==EventType.MouseDown&&new Rect(x,y,620,height).Contains(MzPointer)){MzDragMode=8;MzScrollDown=MzPointer.y;MzScrollStart=MzScrollTarget[tab];MzDragged=false;e.Use();}
             float maximum=content-height;if(maximum>0){float thumb=height*height/content;MzAccent(.15f*MzOpenAnim);MzFill(x+624,y,3,height,1.5f);MzAccent(.88f*MzOpenAnim);MzFill(x+624,y+(height-thumb)*MzScroll[tab]/maximum,3,thumb,1.5f);}
         }
         public static bool MzRowVisible(float y,float height,float top,float bottom){return y>=top&&y+height<=bottom;}
         public static void MzChanceSlider(float x,float y)
         {
             float value=Mathf.Clamp(MzHeadChance,0,100);var e=Event.current;
-            if(MzOpen&&e.type==EventType.MouseDown&&new Rect(x,y+25,292,27).Contains(MzPointer))MzDragMode=9;
+            if(MzOpen&&e.type==EventType.MouseDown&&new Rect(x,y+25,620,27).Contains(MzPointer))MzDragMode=9;
             if(MzDragMode==9&&(e.type==EventType.MouseDown||e.type==EventType.MouseDrag||e.type==EventType.MouseUp)){
-                MzHeadChance=(int)(Mathf.Clamp((MzPointer.x-x)/292,0,1)*100+.5f);MzChanceFrame=-1;if(e.type==EventType.MouseUp)MzDragMode=0;e.Use();value=MzHeadChance;
+                MzHeadChance=(int)(Mathf.Clamp((MzPointer.x-x)/620,0,1)*100+.5f);MzChanceFrame=-1;if(e.type==EventType.MouseUp)MzDragMode=0;e.Use();value=MzHeadChance;
             }
             if(MzUiPaint){int rounded=(int)value;if(MzChanceLabel==null||rounded!=MzChanceValue){MzChanceValue=rounded;MzChanceLabel="SILENT  HEAD "+rounded.ToString()+"% / BODY "+(100-rounded).ToString()+"%";}MzTint(.15f,.06f,.25f,MzOpenAnim);MzText(x,y,292,MzChanceLabel);}
-            float fill=292*value/100;MzTrack(x,y+36,292,fill,.36f,.74f,1);MzKnob(x+fill,y+39,.36f,.74f,1);
+            float fill=620*value/100;MzTrack(x,y+36,620,fill,.36f,.74f,1);MzKnob(x+fill,y+39,.36f,.74f,1);
         }
         public static void MzGlassEspSwitch(int id,float x,float y,string label)
         {
