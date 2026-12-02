@@ -381,7 +381,9 @@ namespace COW.GamePlay
             if(!MzAuthorized()){MzLoginPopup();return;}
             float extra=MzChooseLanguage?8*40+12:0;
             const float height=400f;
-            float content=430f+extra;
+            // Account contains the original lower options (Feedback + Logout) and the optional language list.
+            // Give the scroll view enough content height to actually reach those rows.
+            float content=642f+extra;
             MzScrollBefore(x,y,height,content);
             float top=y,bottom=y+height,offset=MzScroll[4];
             float row=y-offset;
