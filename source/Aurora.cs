@@ -27,9 +27,8 @@ namespace COW.GamePlay
         // aim head on fire, silent on fire, FOV circle, aim target line.
         public static void MzEnsure()
         {
-            MzRemoveLocalConfig();
             try {
-                if(!MzInitialized){MzUiPaint=true;MzSliderTitles=new string[2];MzSliderText=new string[2];MzSliderValues=new int[2];MzSwitch=new bool[16];MzSwitchAnim=new float[16];MzSwitch[0]=true;MzSwitch[1]=true;MzSwitch[2]=false;MzSwitch[4]=true;MzSwitch[5]=true;MzSwitch[6]=true;MzSwitch[13]=true;MzSwitch[2]=false;MzSwitch[3]=false;MzSwitch[8]=false;MzSwitch[9]=false;MzAimkillEnabled=false;MzRunSpeedX5Enabled=false;MzFov=150;MzRange=150;MzEspRange=150;try{int r;if(Int32.TryParse(PlayerPrefs.GetString("Aurora.ESP.Range.V1","150"),out r))MzEspRange=Mathf.Clamp(r,30,500);}catch(Exception){}MzHeadChance=100;MzBubbleX=24;MzBubbleY=96;MzPanelX=120;MzPanelY=16;MzActivationScreen=false;MzOpen=false;MzInitialized=true;MzAppearanceInit();try{MzMenuMode=PlayerPrefs.GetString("Aurora.MenuMode","1")=="0"?0:1;}catch(Exception){MzMenuMode=1;}MzTabIconInit();try{MzLicenseInit();}catch(Exception){MzLicenseMessage="Lỗi khởi tạo khóa. Thử nhập lại";}}
+                if(!MzInitialized){MzUiPaint=true;MzSliderTitles=new string[2];MzSliderText=new string[2];MzSliderValues=new int[2];MzSwitch=new bool[16];MzSwitchAnim=new float[16];MzSwitch[0]=true;MzSwitch[1]=true;MzSwitch[2]=false;MzSwitch[4]=true;MzSwitch[5]=true;MzSwitch[6]=true;MzSwitch[13]=true;MzSwitch[2]=false;MzSwitch[3]=false;MzSwitch[8]=false;MzSwitch[9]=false;MzAimkillEnabled=false;MzRunSpeedX5Enabled=false;MzFov=150;MzRange=150;MzEspRange=150;try{int r;if(Int32.TryParse(PlayerPrefs.GetString("Aurora.ESP.Range.V1","150"),out r))MzEspRange=Mathf.Clamp(r,30,500);}catch(Exception){}MzHeadChance=100;MzBubbleX=24;MzBubbleY=96;MzPanelX=120;MzPanelY=16;MzActivationScreen=false;MzOpen=false;MzInitialized=true;MzAppearanceInit();try{MzMenuMode=0;try{if(PlayerPrefs.HasKey("Aurora.MenuMode"))MzMenuMode=PlayerPrefs.GetString("Aurora.MenuMode","0")=="0"?0:1;}catch(Exception){MzMenuMode=0;}}catch(Exception){MzMenuMode=1;}MzTabIconInit();try{MzLicenseInit();}catch(Exception){MzLicenseMessage="Lỗi khởi tạo khóa. Thử nhập lại";}}
                 if(MzDriver!=null)return;var g=GameObject.Find("__aurora_driver");if(g==null)g=new GameObject("__aurora_driver");if(g.GetComponent(typeof(SceneEditBoxSelectTool))==null)g.AddComponent(typeof(SceneEditBoxSelectTool));UnityEngine.Object.DontDestroyOnLoad(g);MzDriver=g;MzMainThread=System.Threading.Thread.CurrentThread.ManagedThreadId;MzAimFrame=-1;MzSilentFrame=-1;
             }catch(Exception){}
         }
@@ -84,10 +83,10 @@ namespace COW.GamePlay
         }
         public static void MzLayout()
         {
-            MzScale=Mathf.Clamp(Screen.height/720f*1.35f,.75f,3);float fitH=Screen.height/456f,fitW=Screen.width/398f;if(MzScale>fitH)MzScale=fitH;if(MzScale>fitW)MzScale=fitW;
+            MzScale=Mathf.Clamp(Screen.height/720f*1.35f,.75f,3);float fitH=Screen.height/300f,fitW=Screen.width/560f;if(MzScale>fitH)MzScale=fitH;if(MzScale>fitW)MzScale=fitW;
             // Capture raw input before the draw matrix; convert exactly once.
             var p=Event.current.mousePosition;MzPointer=new Vector2(p.x/MzScale,p.y/MzScale);
-            float width=Screen.width/MzScale,height=Screen.height/MzScale;MzPanelX=Mathf.Clamp(MzPanelX,4,width-464);MzPanelY=Mathf.Clamp(MzPanelY,4,height-504);MzBubbleX=Mathf.Clamp(MzBubbleX,4,width-92);MzBubbleY=Mathf.Clamp(MzBubbleY,4,height-92);
+            float width=Screen.width/MzScale,height=Screen.height/MzScale;MzPanelX=Mathf.Clamp(MzPanelX,4,width-560);MzPanelY=Mathf.Clamp(MzPanelY,4,height-330);MzBubbleX=Mathf.Clamp(MzBubbleX,4,width-92);MzBubbleY=Mathf.Clamp(MzBubbleY,4,height-92);
         }
         public static bool MzTap(float x,float y,float w,float h){var e=Event.current;if(!MzOpen||!MzPressValid||MzDragged||e==null||e.type!=EventType.MouseUp||MzDragMode!=0)return false;if(!new Rect(x,y,w,h).Contains(new Vector2(MzPressX,MzPressY)))return false;if(!new Rect(x,y,w,h).Contains(MzPointer))return false;e.Use();return true;}
         public static void MzToggle(int id,float x,float y,string title)
@@ -124,7 +123,7 @@ namespace COW.GamePlay
         {
             var e=Event.current;Vector2 p=MzPointer;
             if(e.type==EventType.MouseDown&&MzDragMode==0){bool panel=MzOpen&&new Rect(MzPanelX,MzPanelY,460,500).Contains(p);if(MzMenuMode==1&&!panel&&new Rect(MzBubbleX-4,MzBubbleY-4,96,96).Contains(p)){MzDragMode=1;MzDragDX=p.x-MzBubbleX;MzDragDY=p.y-MzBubbleY;}else if(MzOpen&&new Rect(MzPanelX+117,MzPanelY,241,68).Contains(p)){MzDragMode=2;MzDragDX=p.x-MzPanelX;MzDragDY=p.y-MzPanelY;}if(MzDragMode>0){MzDownX=p.x;MzDownY=p.y;MzDragged=false;e.Use();}}
-            if((MzDragMode==1||MzDragMode==2)&&(e.type==EventType.MouseDrag||e.type==EventType.MouseUp)){float dx=p.x-MzDownX,dy=p.y-MzDownY;if(dx*dx+dy*dy>36)MzDragged=true;if(MzDragged){if(MzDragMode==1){MzBubbleX=Mathf.Clamp(p.x-MzDragDX,4,Screen.width/MzScale-92);MzBubbleY=Mathf.Clamp(p.y-MzDragDY,4,Screen.height/MzScale-92);}else{MzPanelX=Mathf.Clamp(p.x-MzDragDX,4,Screen.width/MzScale-386);MzPanelY=Mathf.Clamp(p.y-MzDragDY,4,Screen.height/MzScale-504);}}if(e.type==EventType.MouseUp){if(MzDragMode==1&&!MzDragged){MzOpen=!MzOpen;}MzDragMode=0;}e.Use();}
+            if((MzDragMode==1||MzDragMode==2)&&(e.type==EventType.MouseDrag||e.type==EventType.MouseUp)){float dx=p.x-MzDownX,dy=p.y-MzDownY;if(dx*dx+dy*dy>36)MzDragged=true;if(MzDragged){if(MzDragMode==1){MzBubbleX=Mathf.Clamp(p.x-MzDragDX,4,Screen.width/MzScale-92);MzBubbleY=Mathf.Clamp(p.y-MzDragDY,4,Screen.height/MzScale-92);}else{MzPanelX=Mathf.Clamp(p.x-MzDragDX,4,Screen.width/MzScale-560);MzPanelY=Mathf.Clamp(p.y-MzDragDY,4,Screen.height/MzScale-330);}}if(e.type==EventType.MouseUp){if(MzDragMode==1&&!MzDragged){MzOpen=!MzOpen;}MzDragMode=0;}e.Use();}
         }
         // Reference skin: charcoal background, coral actions, quiet typography.
         // Geometry stays inside the existing 460x500 native panel and uses MzTap
@@ -283,48 +282,52 @@ namespace COW.GamePlay
         {
             float x=MzPanelX,y=MzPanelY,o=MzOpenAnim,g=MzGlassOpacity;
             Color c=MzMenuAccent;
-            // AIM CORE premium glass panel: light translucent purple so the
-            // existing game/banner background remains clearly visible behind it.
-            MzTint(0,0,0,.28f*g*o);MzFill(x+4,y+5,460,500,39);
-            MzTint(.18f,.08f,.28f,.30f*g*o);MzFill(x,y,460,500,37);
-            MzTint(.72f,.45f,1,.18f*g*o);MzFill(x+1.5f,y+1.5f,457,497,36);
-            MzTint(.12f,.05f,.20f,.58f*g*o);MzFill(x+3.2f,y+3.2f,453.6f,493.6f,35);
-            MzTint(c.r,c.g,c.b,.08f*g*o);MzFill(x+4,y+4,452,492,35);
-            // Fixed sidebar: five categories remain in the same positions.
-            MzTint(.07f,.03f,.12f,.62f*g*o);MzFill(x+4,y+4,101,492,35);
-            MzTint(.80f,.82f,.85f,.06f*g*o);MzFill(x+104,y+19,1.2f,460,0);
-            // Avoid C# static data initializers: IFix cannot translate ldtoken.
-            // The tab index itself is 0..4; icons are computed individually.
+            const float pw=560f,ph=330f,sw=108f;
+
+            MzTint(0,0,0,.34f*g*o);MzFill(x+4,y+5,pw,ph,24);
+            MzTint(.18f,.08f,.28f,.34f*g*o);MzFill(x,y,pw,ph,22);
+            MzTint(.72f,.45f,1,.16f*g*o);MzFill(x+1.5f,y+1.5f,pw-3,ph-3,21);
+            MzTint(.07f,.03f,.12f,.74f*g*o);MzFill(x+3,y+3,pw-6,ph-6,20);
+
+            // Compact five-item sidebar.
+            MzTint(.025f,.015f,.045f,.82f*g*o);MzFill(x+4,y+4,sw,ph-8,18);
+            MzTint(.80f,.82f,.85f,.08f*g*o);MzFill(x+sw+5,y+20,1.2f,ph-40,0);
+
             for(int i=0;i<5;i++){
-                float sy=y+18+i*94;bool active=MzTab==i;
+                float sy=y+10+i*61;bool active=MzTab==i;
                 if(active){
-                    MzTint(c.r,c.g,c.b,.90f*o);MzFill(x+16,sy,73,73,36.5f);
-                    MzTint(1,1,1,.12f*o);MzFill(x+20,sy+2,65,1.8f,.9f);
+                    MzTint(c.r,c.g,c.b,.88f*o);MzFill(x+12,sy,84,52,14);
+                    MzTint(1,1,1,.12f*o);MzFill(x+17,sy+2,74,1.5f,.75f);
                 }else{
-                    MzTint(.79f,.81f,.83f,.22f*g*o);MzFill(x+16,sy,73,73,36.5f);
-                    MzTint(.29f,.31f,.34f,.73f*g*o);MzFill(x+17.5f,sy+1.5f,70,70,35);
+                    MzTint(.79f,.81f,.83f,.14f*g*o);MzFill(x+12,sy,84,52,14);
+                    MzTint(.29f,.31f,.34f,.52f*g*o);MzFill(x+13.5f,sy+1.5f,81,49,12.5f);
                 }
-                MzGlassUiIcon(MzGlassTabIcon(i),x+35,sy+7,34,active?o:.78f*o);
+                MzGlassUiIcon(MzGlassTabIcon(i),x+42,sy+4,24,active?o:.72f*o);
                 MzTint(.96f,.96f,1,active?o:.78f*o);
-                MzCenter(x+17,sy+46,71,22,i==0?"AIMBOT":i==1?"VISUALS":i==2?"MISC":i==3?"TOOLS":"ACCOUNT");
-                if(MzTap(x+7,sy-6,94,87)){MzTab=i;MzDragged=false;}
+                MzCenter(x+13,sy+28,82,20,i==0?"AIMBOT":i==1?"VISUALS":i==2?"MISC":i==3?"SETTINGS":"ACCOUNT");
+                if(MzTap(x+6,sy-2,96,57)){MzTab=i;MzDragged=false;}
             }
-            int tab=MzTab<0||MzTab>=5?1:MzTab;
-            // Header capsule with an accent icon and a large close button.
-            MzGlassCard(x+113,y+18,337,64,false);
-            MzTint(c.r,c.g,c.b,.13f*g*o);MzFill(x+115,y+20,333,60,30);
-            MzGlassUiTintIcon(MzGlassTabIcon(tab),x+125,y+32,36,new Color(c.r,c.g,c.b,o));
+
+            int tab=MzTab<0||MzTab>=5?0:MzTab;
+
+            // Draggable compact header.
+            MzGlassCard(x+122,y+12,423,58,false);
+            MzTint(c.r,c.g,c.b,.12f*g*o);MzFill(x+124,y+14,419,54,27);
+            MzGlassUiTintIcon(MzGlassTabIcon(tab),x+135,y+25,28,new Color(c.r,c.g,c.b,o));
             MzTint(.97f,.97f,.98f,o);
-            MzTitle(x+167,y+27,165,"AIM CORE");
-            MzTint(.72f,.68f,.80f,.90f*o);MzSmall(x+167,y+51,165,MzUiText(tab==1?"VISUALS":tab==0?"AIMBOT":tab==2?"MISC":tab==3?"TOOLS":"ACCOUNT"));
-            // Moon changes contrast. X is independently tappable, like the sample.
-            MzTint(.12f,.13f,.15f,.62f*o);MzFill(x+354,y+29,42,42,21);
-            MzGlassUiIcon(MzRefLightTheme?8:7,x+360,y+34,30,o);
-            if(MzTap(x+347,y+22,55,56))MzRefLightTheme=!MzRefLightTheme;
-            MzTint(c.r,c.g,c.b,.30f*g*o);MzFill(x+404,y+29,42,42,21);
-            MzAccent(o);MzCenter(x+409,y+32,32,35,"X");
-            if(MzTap(x+401,y+22,53,56)){MzOpen=false;MzDragMode=0;}
-            float cx=x+117,cy=y+101;
+            MzTitle(x+174,y+19,190,"AIM CORE");
+            MzTint(.72f,.68f,.80f,.90f*o);
+            MzSmall(x+174,y+42,220,"Premium Gaming Interface");
+
+            MzTint(.12f,.13f,.15f,.62f*o);MzFill(x+474,y+21,36,36,18);
+            MzGlassUiIcon(MzRefLightTheme?8:7,x+480,y+27,24,o);
+            if(MzTap(x+468,y+16,48,47))MzRefLightTheme=!MzRefLightTheme;
+
+            MzTint(c.r,c.g,c.b,.30f*g*o);MzFill(x+511,y+21,36,36,18);
+            MzAccent(o);MzCenter(x+514,y+21,30,36,"X");
+            if(MzTap(x+507,y+16,47,47)){MzOpen=false;MzDragMode=0;}
+
+            float cx=x+122,cy=y+79;
             if(tab==0)MzAimbotList(cx,cy);
             else if(tab==1)MzEspList(cx,cy);
             else if(tab==2)MzMiscList(cx,cy);
