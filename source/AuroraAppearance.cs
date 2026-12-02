@@ -6,7 +6,7 @@ namespace COW.GamePlay
     {
         public static Color MzEspColor,MzFovColor,MzHealthColor;
         // Independent, saved UI accent; does not change ESP/FOV/HP colors.
-        public static Color MzMenuAccent=new Color(.96f,.20f,.22f,1f);
+        public static Color MzMenuAccent=new Color(.60f,.20f,.95f,1f);
         // UI-only material density: .40 for lighter glass, .94 for darker glass.
         public static float MzGlassOpacity=.68f;
         public static void MzAccent(float opacity){Color c=MzMenuAccent;MzTint(c.r,c.g,c.b,opacity);}
@@ -23,13 +23,13 @@ namespace COW.GamePlay
             MzPalette[6]=new Color(.65f,.22f,.95f,1);MzPalette[7]=new Color(.78f,.40f,1,1);MzPalette[8]=new Color(.95f,.75f,1,1);MzPalette[9]=new Color(.50f,.15f,.82f,1);MzPalette[10]=new Color(1,.40f,.70f,1);MzPalette[11]=new Color(.30f,.60f,1,1);
             MzPalette[12]=new Color(.96f,.19f,.24f,1);MzPalette[13]=new Color(1,.72f,.28f,1);MzPalette[14]=new Color(1,.95f,.35f,1);MzPalette[15]=new Color(.25f,1,.48f,1);MzPalette[16]=new Color(1,1,1,1);MzPalette[17]=new Color(.72f,.68f,.80f,1);
             MzEspColor=MzLoadColor("ESP",MzPalette[15]);MzFovColor=MzLoadColor("FOV",MzPalette[7]);MzHealthColor=MzLoadColor("HP",MzPalette[12]);
-            MzMenuAccent=MzLoadColor("UI",new Color(.96f,.20f,.22f,1));
+            MzMenuAccent=MzLoadColor("UI",new Color(.60f,.20f,.95f,1));
             // The tools icon defaults to MENU tint rather than FOV tint.
             MzColorTarget=1;
             int density;
             try{if(Int32.TryParse(PlayerPrefs.GetString("Aurora.Glass.Density.V1","68"),out density))MzGlassOpacity=Mathf.Clamp(density/100f,.40f,.94f);}catch(Exception){}
             // Put the reference's crimson first among available presets.
-            MzPalette[0]=new Color(.96f,.20f,.22f,1);
+            MzPalette[0]=new Color(.60f,.20f,.95f,1);
         }
         public static Color MzLoadColor(string key,Color fallback)
         {
@@ -173,7 +173,7 @@ namespace COW.GamePlay
                 MzGlassCard(x,b+594,306,39,false);
                 MzTint(.97f,.97f,.98f,o);MzCenter(x,b+594,306,39,MzUiText("Reset Menu Color"));
                 if(MzTap(x,b+594,306,39)){
-                    MzColorTarget=1;MzSetColor(new Color(.96f,.20f,.22f,1),true);
+                    MzColorTarget=1;MzSetColor(new Color(.60f,.20f,.95f,1),true);
                 }
             }
             MzScrollAfter(x,y,height,content);
