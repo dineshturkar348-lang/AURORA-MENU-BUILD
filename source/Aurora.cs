@@ -283,14 +283,15 @@ namespace COW.GamePlay
         {
             float x=MzPanelX,y=MzPanelY,o=MzOpenAnim,g=MzGlassOpacity;
             Color c=MzMenuAccent;
-            // Layered charcoal glass: no blur of scene pixels is claimed.
-            MzTint(0,0,0,0);MzFill(x+4,y+5,460,500,39);
-            MzTint(.12f,.13f,.15f,0);MzFill(x,y,460,500,37);
-            MzTint(.89f,.91f,.94f,0);MzFill(x+1.5f,y+1.5f,457,497,36);
-            MzTint(.17f,.18f,.20f,0);MzFill(x+3.2f,y+3.2f,453.6f,493.6f,35);
-            MzTint(c.r,c.g,c.b,0);MzFill(x+4,y+4,452,492,35);
-            // Fixed rail, free of scroll / header drag conflicts.
-            MzTint(.10f,.11f,.14f,0);MzFill(x+4,y+4,101,492,35);
+            // AIM CORE premium glass panel: light translucent purple so the
+            // existing game/banner background remains clearly visible behind it.
+            MzTint(0,0,0,.28f*g*o);MzFill(x+4,y+5,460,500,39);
+            MzTint(.18f,.08f,.28f,.30f*g*o);MzFill(x,y,460,500,37);
+            MzTint(.72f,.45f,1,.18f*g*o);MzFill(x+1.5f,y+1.5f,457,497,36);
+            MzTint(.12f,.05f,.20f,.58f*g*o);MzFill(x+3.2f,y+3.2f,453.6f,493.6f,35);
+            MzTint(c.r,c.g,c.b,.08f*g*o);MzFill(x+4,y+4,452,492,35);
+            // Fixed sidebar: five categories remain in the same positions.
+            MzTint(.07f,.03f,.12f,.62f*g*o);MzFill(x+4,y+4,101,492,35);
             MzTint(.80f,.82f,.85f,.06f*g*o);MzFill(x+104,y+19,1.2f,460,0);
             // Avoid C# static data initializers: IFix cannot translate ldtoken.
             // The tab index itself is 0..4; icons are computed individually.
@@ -312,7 +313,8 @@ namespace COW.GamePlay
             MzTint(c.r,c.g,c.b,.13f*g*o);MzFill(x+115,y+20,333,60,30);
             MzGlassUiTintIcon(MzGlassTabIcon(tab),x+125,y+32,36,new Color(c.r,c.g,c.b,o));
             MzTint(.97f,.97f,.98f,o);
-            MzTitle(x+167,y+34,165,MzUiText(tab==1?"ESP":tab==0?"Aimbot":tab==2?"Misc":tab==3?"Tools":"Account"));
+            MzTitle(x+167,y+27,165,"AIM CORE");
+            MzTint(.72f,.68f,.80f,.90f*o);MzSmall(x+167,y+51,165,MzUiText(tab==1?"VISUALS":tab==0?"AIMBOT":tab==2?"MISC":tab==3?"TOOLS":"ACCOUNT"));
             // Moon changes contrast. X is independently tappable, like the sample.
             MzTint(.12f,.13f,.15f,.62f*o);MzFill(x+354,y+29,42,42,21);
             MzGlassUiIcon(MzRefLightTheme?8:7,x+360,y+34,30,o);
@@ -332,8 +334,8 @@ namespace COW.GamePlay
         {
             float o=MzOpenAnim;
             MzTint(MzRefLightTheme?.40f:.80f,MzRefLightTheme?.27f:.77f,MzRefLightTheme?.24f:.80f,o);
-            MzText(x,y,314,"Avoid excessive headshots to reduce");
-            MzAccent(o);MzText(x,y+25,314,"unexpected detections.");
+            MzAccent(o);MzText(x,y,314,"AIMBOT");
+            MzTint(.72f,.68f,.80f,.90f*o);MzText(x,y+25,314,"Precision controls");
             float extra=MzPartExpanded?142:0;
             const float height=312;
             float content=564+extra,listY=y+79;
@@ -373,10 +375,10 @@ namespace COW.GamePlay
             MzScrollBefore(x,y,height,content);
             float top=y,bottom=y+height,p=y-MzScroll[2];
             if(MzRowVisible(p,54,top,bottom)){
-                MzTint(.98f,.83f,.22f,o);
-                MzText(x,p,22,"⚠");
-                MzText(x+23,p,291,MzUiText("This features may unsafe,"));
-                MzText(x+23,p+23,291,MzUiText("use with own risk."));
+                MzTint(.72f,.48f,1,.95f*o);
+                MzText(x,p,22,"◈");
+                MzText(x+23,p,291,MzUiText("MISC FEATURES"));
+                MzText(x+23,p+23,291,MzUiText("Gaming utility controls"));
             }
             p+=62;
             if(MzRowVisible(p,40,top,bottom))MzAimlagRow(x,p);
