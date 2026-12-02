@@ -122,7 +122,7 @@ namespace COW.GamePlay
         public static void MzDrag()
         {
             var e=Event.current;Vector2 p=MzPointer;
-            if(e.type==EventType.MouseDown&&MzDragMode==0){bool panel=MzOpen&&new Rect(MzPanelX,MzPanelY,800,500).Contains(p);if(MzMenuMode==1&&!panel&&new Rect(MzBubbleX-4,MzBubbleY-4,96,96).Contains(p)){MzDragMode=1;MzDragDX=p.x-MzBubbleX;MzDragDY=p.y-MzBubbleY;}else if(MzOpen&&new Rect(MzPanelX+156,MzPanelY,530,78).Contains(p)){MzDragMode=2;MzDragDX=p.x-MzPanelX;MzDragDY=p.y-MzPanelY;}if(MzDragMode>0){MzDownX=p.x;MzDownY=p.y;MzDragged=false;e.Use();}}
+            if(e.type==EventType.MouseDown&&MzDragMode==0){bool panel=MzOpen&&new Rect(MzPanelX,MzPanelY,800,500).Contains(p);if(MzMenuMode==1&&!panel&&new Rect(MzBubbleX-4,MzBubbleY-4,96,96).Contains(p)){MzDragMode=1;MzDragDX=p.x-MzBubbleX;MzDragDY=p.y-MzBubbleY;}else if(MzOpen&&new Rect(MzPanelX+156,MzPanelY,636,92).Contains(p)){MzDragMode=2;MzDragDX=p.x-MzPanelX;MzDragDY=p.y-MzPanelY;}if(MzDragMode>0){MzDownX=p.x;MzDownY=p.y;MzDragged=false;e.Use();}}
             if((MzDragMode==1||MzDragMode==2)&&(e.type==EventType.MouseDrag||e.type==EventType.MouseUp)){float dx=p.x-MzDownX,dy=p.y-MzDownY;if(dx*dx+dy*dy>36)MzDragged=true;if(MzDragged){if(MzDragMode==1){MzBubbleX=Mathf.Clamp(p.x-MzDragDX,4,Screen.width/MzScale-92);MzBubbleY=Mathf.Clamp(p.y-MzDragDY,4,Screen.height/MzScale-92);}else{MzPanelX=Mathf.Clamp(p.x-MzDragDX,4,Screen.width/MzScale-800);MzPanelY=Mathf.Clamp(p.y-MzDragDY,4,Screen.height/MzScale-500);}}if(e.type==EventType.MouseUp){if(MzDragMode==1&&!MzDragged){MzOpen=!MzOpen;}MzDragMode=0;}e.Use();}
         }
         // Reference skin: charcoal background, coral actions, quiet typography.
@@ -320,33 +320,35 @@ namespace COW.GamePlay
             int tab=MzTab<0||MzTab>=5?0:MzTab;
 
             // Dedicated top AIM CORE banner with separate control hitboxes.
-            MzGlassCard(x+156,y+10,620,52,false);
-            MzGlassUiTintIcon(MzGlassTabIcon(tab),x+174,y+22,28,new Color(c.r,c.g,c.b,o));
+            MzGlassCard(x+156,y+8,636,70,false);
+            MzGlassUiTintIcon(MzGlassTabIcon(tab),x+174,y+27,32,new Color(c.r,c.g,c.b,o));
             MzTint(.97f,.97f,.98f,o);
-            MzText(x+214,y+14,460,"AIM CORE");
+            MzLabelStyle.fontSize=22;
+            MzText(x+214,y+14,470,"AIM CORE");
             MzTint(.72f,.68f,.80f,.90f*o);
-            MzText(x+214,y+38,430,"Premium Gaming Interface");
+            MzText(x+214,y+42,450,MzUiText("Premium Gaming Interface"));
 
-            MzTint(.12f,.13f,.15f,.72f*o);MzFill(x+700,y+18,34,34,17);
-            MzGlassUiIcon(MzRefLightTheme?8:7,x+706,y+24,22,o);
-            if(MzTap(x+694,y+13,48,44))MzRefLightTheme=!MzRefLightTheme;
+            MzTint(.12f,.13f,.15f,.72f*o);MzFill(x+700,y+25,34,34,17);
+            MzGlassUiIcon(MzRefLightTheme?8:7,x+706,y+31,22,o);
+            if(MzTap(x+694,y+20,48,44))MzRefLightTheme=!MzRefLightTheme;
 
-            MzTint(c.r,c.g,c.b,.30f*g*o);MzFill(x+748,y+18,34,34,17);
-            MzAccent(o);MzCenter(x+750,y+18,30,34,"X");
-            if(MzTap(x+742,y+13,50,44)){MzOpen=false;MzDragMode=0;}
+            MzTint(c.r,c.g,c.b,.30f*g*o);MzFill(x+748,y+25,34,34,17);
+            MzAccent(o);MzCenter(x+750,y+25,30,34,"×");
+            if(MzTap(x+742,y+20,50,44)){MzOpen=false;MzDragMode=0;}
 
-            // License/key interface shown consistently on every tab.
-            MzTint(.10f,.06f,.15f,.88f*g*o);MzFill(x+156,y+68,620,38,9);
-            MzTint(c.r,c.g,c.b,.80f*o);MzText(x+170,y+73,48,"KEY");
-            MzTint(.94f,.94f,.97f,o);
-            string keyLabel=String.IsNullOrEmpty(MzLicenseKey)?"Not loaded":MzLicenseKey;
-            MzText(x+222,y+73,500,keyLabel);
+            // License/key details are private to Account; never expose the full key in public tabs.
+            if(tab==4){
+                MzTint(.10f,.06f,.15f,.88f*g*o);MzFill(x+156,y+86,636,42,9);
+                MzTint(c.r,c.g,c.b,.80f*o);MzText(x+170,y+93,48,MzUiText("KEY"));
+                MzTint(.94f,.94f,.97f,o);
+                MzText(x+222,y+93,540,MzMaskedLicense());
+            }
 
             // No license means no feature page is accessible. Keep every sidebar
             // item behind the same real server-verified key gate.
             if(!MzAuthorized()){MzLoginPopup();return;}
 
-            float cx=x+156,cy=y+116;
+            float cx=x+156,cy=tab==4?y+140:y+92;
             if(tab==0)MzAimbotList(cx,cy);
             else if(tab==1)MzEspList(cx,cy);
             else if(tab==2)MzMiscList(cx,cy);
