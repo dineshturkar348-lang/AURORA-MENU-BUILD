@@ -377,8 +377,6 @@ namespace COW.GamePlay
 
         public static void MzKeyPanel(float x,float y)
         {
-            if(!MzAuthorized()){MzLoginPopup();return;}
-
             float o=MzOpenAnim;
             float top=y+8f;
             var e=Event.current;
@@ -392,7 +390,7 @@ namespace COW.GamePlay
             float timerY=top+64f;
             MzTint(.055f,.035f,.09f,.92f*o);MzFill(x,timerY,620,54,11);
             MzTint(.97f,.97f,1,o);MzText(x+18,timerY+7,180,MzUiText("KEY TIMER"));
-            MzAccent(o);MzText(x+18,timerY+28,580,MzCountdown());
+            MzAccent(o);MzText(x+18,timerY+28,580,MzAuthorized()?MzCountdown():(MzRequest!=null?"Verifying license...":(String.IsNullOrEmpty(MzLicenseKey)?"No active key":MzLicenseMessage)));
 
             float versionY=timerY+64f;
             MzTint(.055f,.035f,.09f,.92f*o);MzFill(x,versionY,620,48,11);
