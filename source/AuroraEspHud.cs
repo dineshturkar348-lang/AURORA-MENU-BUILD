@@ -38,14 +38,17 @@ namespace COW.GamePlay
         {
             if(!MzEnemyCounterEnabled||!MzSwitch[0]||!MzCountValid)return;
             int total=MzPeople+MzBots;
-            float width=116,height=58,x=Screen.width*.5f-width*.5f,y=18;
-            MzTint(0,0,0,.33f);MzFill(x+2,y+3,width,height,9);
-            MzTint(.045f,.065f,.10f,.95f);MzFill(x,y,width,height,9);
-            MzTint(MzFovColor.r,MzFovColor.g,MzFovColor.b,1);MzFill(x+18,y+8,10,10,5);MzFill(x+15,y+20,16,10,5);
-            if(MzCountStyle==null){var style=new GUIStyle();style.fontSize=17;style.alignment=TextAnchor.MiddleCenter;style.normal.textColor=new Color(1,1,1,1);MzCountStyle=style;}
-            MzTint(1,1,1,1);GUI.Label(new Rect(x+42,y+4,50,28),total.ToString(),MzCountStyle);
+            float width=150,height=72,x=Screen.width*.5f-width*.5f,y=14;
+            MzTint(0,0,0,.33f);MzFill(x+2,y+3,width,height,10);
+            MzTint(.045f,.065f,.10f,.95f);MzFill(x,y,width,height,10);
+            // Keep the player icon close to the count and enlarge the whole counter.
             MzTint(MzFovColor.r,MzFovColor.g,MzFovColor.b,1);
-            GUI.Label(new Rect(x+8,y+32,width-16,20),"AIM CORE",MzCountStyle);
+            MzFill(x+25,y+11,11,11,5.5f);MzFill(x+22,y+24,17,11,5.5f);
+            if(MzCountStyle==null){var style=new GUIStyle();style.fontSize=20;style.alignment=TextAnchor.MiddleCenter;style.normal.textColor=new Color(1,1,1,1);MzCountStyle=style;}
+            else MzCountStyle.fontSize=20;
+            MzTint(1,1,1,1);GUI.Label(new Rect(x+45,y+6,70,30),total.ToString(),MzCountStyle);
+            MzTint(MzFovColor.r,MzFovColor.g,MzFovColor.b,1);
+            GUI.Label(new Rect(x+8,y+39,width-16,24),"AIM CORE",MzCountStyle);
         }
 
     }
