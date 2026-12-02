@@ -377,66 +377,50 @@ namespace COW.GamePlay
 
         public static void MzKeyPanel(float x,float y)
         {
-            float o=MzOpenAnim;
             if(!MzAuthorized()){MzLoginPopup();return;}
 
-            // Compact Account layout: keep the important license details visible
-            // inside the fixed Account viewport without requiring a large scroll.
-            const float height=400f;
-            const float content=340f;
-            MzScrollBefore(x,y,height,content);
+            float o=MzOpenAnim;
+            float top=y+8f;
+            var e=Event.current;
 
-            float top=y,bottom=y+height,offset=MzScroll[4];
+            // Fixed Account viewport: all five controls are intentionally visible
+            // without relying on the old scroll implementation.
+            MzTint(.055f,.035f,.09f,.92f*o);MzFill(x,top,620,54,11);
+            MzTint(.97f,.97f,1,o);MzText(x+18,top+13,170,MzUiText("KEY"));
+            MzAccent(o);MzText(x+180,top+13,420,MzMaskedLicense());
 
-            // Live license timer.
-            float row=y+8-offset;
-            if(MzRowVisible(row,62,top,bottom)){
-                MzGlassCard(x,row,620,62,true);
-                MzTint(.97f,.97f,1,o);
-                MzText(x+20,row+7,120,MzUiText("KEY"));
-                MzAccent(o);
-                MzText(x+20,row+32,560,MzMaskedLicense());
+            float timerY=top+64f;
+            MzTint(.055f,.035f,.09f,.92f*o);MzFill(x,timerY,620,54,11);
+            MzTint(.97f,.97f,1,o);MzText(x+18,timerY+7,180,MzUiText("KEY TIMER"));
+            MzAccent(o);MzText(x+18,timerY+28,580,MzCountdown());
+
+            float versionY=timerY+64f;
+            MzTint(.055f,.035f,.09f,.92f*o);MzFill(x,versionY,620,48,11);
+            MzTint(.97f,.97f,1,o);MzText(x+18,versionY+10,250,MzUiText("VERSION"));
+            MzAccent(o);MzText(x+500,versionY+10,100,"1.4.0");
+
+            float feedbackY=versionY+58f;
+            MzTint(.055f,.035f,.09f,.92f*o);MzFill(x,feedbackY,620,54,11);
+            MzFeedbackIcon(x+18,feedbackY+16,o);
+            MzTint(.97f,.97f,1,o);MzText(x+55,feedbackY+13,520,MzUiText("Feedback"));
+
+            float logoutY=feedbackY+64f;
+            MzTint(.055f,.035f,.09f,.92f*o);MzFill(x,logoutY,620,54,11);
+            MzLogoutIcon(x+18,logoutY+16,o);
+            MzTint(.97f,.97f,1,o);MzText(x+55,logoutY+13,520,MzUiText("Sign Out"));
+
+            // Handle these two actions directly on MouseUp so Account buttons
+            // cannot be swallowed by the generic scroll-capture layer.
+            if(e!=null&&e.type==EventType.MouseUp&&MzPressValid&&!MzDragged){
+                Vector2 down=new Vector2(MzPressX,MzPressY);
+                Vector2 up=MzPointer;
+                if(new Rect(x,feedbackY,620,54).Contains(down)&&new Rect(x,feedbackY,620,54).Contains(up)){
+                    e.Use();MzOpenFeedback();return;
+                }
+                if(new Rect(x,logoutY,620,54).Contains(down)&&new Rect(x,logoutY,620,54).Contains(up)){
+                    e.Use();MzLogout();return;
+                }
             }
-
-            // Expiry + continuously updating countdown.
-            row=y+82-offset;
-            if(MzRowVisible(row,62,top,bottom)){
-                MzGlassCard(x,row,620,62,false);
-                MzTint(.94f,.95f,.98f,o);
-                MzText(x+20,row+7,250,MzUiText("KEY TIMER"));
-                MzAccent(o);
-                MzText(x+20,row+32,560,MzCountdown());
-            }
-
-            // Build/version information.
-            row=y+156-offset;
-            if(MzRowVisible(row,50,top,bottom)){
-                MzGlassCard(x,row,620,50,false);
-                MzTint(.94f,.95f,.98f,o);
-                MzText(x+20,row+11,430,MzUiText("VERSION"));
-                MzAccent(o);
-                MzText(x+455,row+11,140,"1.4.0");
-            }
-
-            // Feedback opens the existing AIM CORE feedback URL.
-            row=y+218-offset;
-            if(MzRowVisible(row,50,top,bottom)){
-                MzTint(.115f,.133f,.16f,o);MzFill(x,row,620,50,10);
-                MzFeedbackIcon(x+18,row+14,o);
-                MzTint(.94f,.94f,.96f,o);MzText(x+55,row+11,520,MzUiText("Feedback"));
-                if(MzTap(x,row,620,50))MzOpenFeedback();
-            }
-
-            // Sign out clears the license/session and returns to the key screen.
-            row=y+280-offset;
-            if(MzRowVisible(row,50,top,bottom)){
-                MzTint(.115f,.133f,.16f,o);MzFill(x,row,620,50,10);
-                MzLogoutIcon(x+18,row+14,o);
-                MzTint(.94f,.94f,.96f,o);MzText(x+55,row+11,520,MzUiText("Sign Out"));
-                if(MzTap(x,row,620,50))MzLogout();
-            }
-
-            MzScrollAfter(x,y,height,content);
         }
 
         public static void MzLoginPopup()
