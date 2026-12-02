@@ -79,7 +79,7 @@ namespace COW.GamePlay
         public static string MzJsonEscape(string value)
         {
             if(value==null)return "";
-            return value.Replace("\","\\").Replace(""","\\"").Replace("\n","\\n").Replace("\r","\\r").Replace("\t","\\t");
+            return value.Replace("\\","\\\\").Replace("\"","\\\"").Replace("\n","\\n").Replace("\r","\\r").Replace("\t","\\t");
         }
 
         public static void MzStartRequest(UnityWebRequest request,int stage)
@@ -108,7 +108,7 @@ namespace COW.GamePlay
             }
 
             string deviceId=MzDeviceId();
-            string json="{"key":""+MzJsonEscape(MzLicenseKey)+"","device_id":""+MzJsonEscape(deviceId)+"","product_identifier":""+MzProductIdentifier+""}";
+            string json="{\"key\":\""+MzJsonEscape(MzLicenseKey)+"\",\"device_id\":\""+MzJsonEscape(deviceId)+"\",\"product_identifier\":\""+MzProductIdentifier+"\"}";
             try{
                 var request=UnityWebRequest.Post(MzVerifyEndpoint,json,"application/json");
                 request.SetRequestHeader("Cache-Control","no-store");
