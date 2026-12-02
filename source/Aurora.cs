@@ -122,7 +122,7 @@ namespace COW.GamePlay
         public static void MzDrag()
         {
             var e=Event.current;Vector2 p=MzPointer;
-            if(e.type==EventType.MouseDown&&MzDragMode==0){bool panel=MzOpen&&new Rect(MzPanelX,MzPanelY,900,560).Contains(p);if(MzMenuMode==1&&!panel&&new Rect(MzBubbleX-4,MzBubbleY-4,96,96).Contains(p)){MzDragMode=1;MzDragDX=p.x-MzBubbleX;MzDragDY=p.y-MzBubbleY;}else if(MzOpen&&new Rect(MzPanelX+117,MzPanelY,241,68).Contains(p)){MzDragMode=2;MzDragDX=p.x-MzPanelX;MzDragDY=p.y-MzPanelY;}if(MzDragMode>0){MzDownX=p.x;MzDownY=p.y;MzDragged=false;e.Use();}}
+            if(e.type==EventType.MouseDown&&MzDragMode==0){bool panel=MzOpen&&new Rect(MzPanelX,MzPanelY,900,560).Contains(p);if(MzMenuMode==1&&!panel&&new Rect(MzBubbleX-4,MzBubbleY-4,96,96).Contains(p)){MzDragMode=1;MzDragDX=p.x-MzBubbleX;MzDragDY=p.y-MzBubbleY;}else if(MzOpen&&new Rect(MzPanelX+168,MzPanelY,710,90).Contains(p)){MzDragMode=2;MzDragDX=p.x-MzPanelX;MzDragDY=p.y-MzPanelY;}if(MzDragMode>0){MzDownX=p.x;MzDownY=p.y;MzDragged=false;e.Use();}}
             if((MzDragMode==1||MzDragMode==2)&&(e.type==EventType.MouseDrag||e.type==EventType.MouseUp)){float dx=p.x-MzDownX,dy=p.y-MzDownY;if(dx*dx+dy*dy>36)MzDragged=true;if(MzDragged){if(MzDragMode==1){MzBubbleX=Mathf.Clamp(p.x-MzDragDX,4,Screen.width/MzScale-92);MzBubbleY=Mathf.Clamp(p.y-MzDragDY,4,Screen.height/MzScale-92);}else{MzPanelX=Mathf.Clamp(p.x-MzDragDX,4,Screen.width/MzScale-900);MzPanelY=Mathf.Clamp(p.y-MzDragDY,4,Screen.height/MzScale-560);}}if(e.type==EventType.MouseUp){if(MzDragMode==1&&!MzDragged){MzOpen=!MzOpen;}MzDragMode=0;}e.Use();}
         }
         // Reference skin: charcoal background, coral actions, quiet typography.
