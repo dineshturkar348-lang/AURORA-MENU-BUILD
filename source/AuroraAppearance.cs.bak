@@ -1,0 +1,171 @@
+using System;
+using UnityEngine;
+namespace COW.GamePlay
+{
+    public partial class SceneEditBoxSelectTool
+    {
+        public static Color MzEspColor,MzFovColor,MzHealthColor;
+        // Independent, saved UI accent; does not change ESP/FOV/HP colors.
+        public static Color MzMenuAccent=new Color(.98f,.34f,.19f,1f);
+        public static void MzAccent(float opacity){Color c=MzMenuAccent;MzTint(c.r,c.g,c.b,opacity);}
+        public static Color[] MzPalette;
+        public static int MzColorTarget;
+        public static Font MzFont,MzStrongFont;
+        public static bool MzFontTried;
+        public static GUIStyle MzSmallStyle,MzTitleStyle;
+        public static float MzMotion;
+        public static void MzAppearanceInit()
+        {
+            MzPalette=new Color[18];
+            MzPalette[0]=new Color(.55f,.18f,.88f,1);MzPalette[1]=new Color(.72f,.28f,1,1);MzPalette[2]=new Color(.85f,.50f,1,1);MzPalette[3]=new Color(.40f,.10f,.72f,1);MzPalette[4]=new Color(.28f,.05f,.55f,1);MzPalette[5]=new Color(.90f,.65f,1,1);
+            MzPalette[6]=new Color(.65f,.22f,.95f,1);MzPalette[7]=new Color(.78f,.40f,1,1);MzPalette[8]=new Color(.95f,.75f,1,1);MzPalette[9]=new Color(.50f,.15f,.82f,1);MzPalette[10]=new Color(1,.40f,.70f,1);MzPalette[11]=new Color(.30f,.60f,1,1);
+            MzPalette[12]=new Color(.96f,.19f,.24f,1);MzPalette[13]=new Color(1,.72f,.28f,1);MzPalette[14]=new Color(1,.95f,.35f,1);MzPalette[15]=new Color(.25f,1,.48f,1);MzPalette[16]=new Color(1,1,1,1);MzPalette[17]=new Color(.72f,.68f,.80f,1);
+            MzEspColor=MzLoadColor("ESP",MzPalette[15]);MzFovColor=MzLoadColor("FOV",MzPalette[7]);MzHealthColor=MzLoadColor("HP",MzPalette[12]);MzMenuAccent=MzLoadColor("UI",new Color(.98f,.34f,.19f,1));if(MzColorTarget<0||MzColorTarget>1)MzColorTarget=0;
+        }
+        public static Color MzLoadColor(string key,Color fallback)
+        {
+            try{string s=PlayerPrefs.GetString("Aurora.Color."+key,"");if(s.Length!=6)return fallback;int n=Convert.ToInt32(s,16);return new Color(((n>>16)&255)/255f,((n>>8)&255)/255f,(n&255)/255f,1);}catch(Exception){return fallback;}
+        }
+        public static string MzColorHex(Color c){return ((int)(Mathf.Clamp(c.r,0,1)*255)).ToString("X2")+((int)(Mathf.Clamp(c.g,0,1)*255)).ToString("X2")+((int)(Mathf.Clamp(c.b,0,1)*255)).ToString("X2");}
+        public static Color MzSelectedColor(){return MzColorTarget==0?MzFovColor:MzMenuAccent;}
+        public static void MzSetColor(Color color,bool save)
+        {
+            color=new Color(Mathf.Clamp(color.r,0,1),Mathf.Clamp(color.g,0,1),Mathf.Clamp(color.b,0,1),1);
+            if(MzColorTarget==0){MzFovColor=color;MzNextEsp=0;}
+            else MzMenuAccent=color;
+            if(save)PlayerPrefs.SetString("Aurora.Color."+(MzColorTarget==0?"FOV":"UI"),MzColorHex(color));
+        }
+        public static void MzFontInit()
+        {
+            // Load once, keep the font alive, and restore the game's default after this OnGUI.
+            // OS font availability varies. Failure retains the game's working Unicode font.
+            if(MzFont!=null)return;
+            try{
+                string[] names=MzLanguage==3?new string[]{"Noto Sans Thai","Thonburi","Arial Unicode MS","SF Pro Display"}:
+                    MzLanguage==5?new string[]{"Noto Naskh Arabic","Geeza Pro","Arial Unicode MS","SF Pro Display"}:
+                    MzLanguage==6?new string[]{"PingFang SC","Hiragino Sans GB","Arial Unicode MS","SF Pro Display"}:
+                    new string[]{"SF Pro Display","Helvetica Neue","Arial Unicode MS","Arial"};
+                string[] strong=MzLanguage==3?new string[]{"Noto Sans Thai Bold","Noto Sans Thai","Thonburi Bold","Thonburi","Arial Unicode MS","SF Pro Display"}:
+                    MzLanguage==5?new string[]{"Noto Naskh Arabic Bold","Noto Naskh Arabic","Geeza Pro Bold","Geeza Pro","Arial Unicode MS","SF Pro Display"}:
+                    MzLanguage==6?new string[]{"PingFang SC Semibold","PingFang SC","Hiragino Sans GB W6","Hiragino Sans GB","Arial Unicode MS","SF Pro Display"}:
+                    new string[]{"SF Pro Display Semibold","SF Pro Text Semibold","Helvetica Neue Bold","Helvetica Neue","Arial Unicode MS","Arial"};
+                // This game's stripped GUIStyle binding does not expose fontStyle.
+                // Choose a semi-bold OS font as the default instead.
+                try{MzFont=Font.CreateDynamicFontFromOSFont(strong,18);}
+                catch(Exception){MzFont=Font.CreateDynamicFontFromOSFont(names,18);}
+                MzStrongFont=MzFont;
+            }catch(Exception){MzFont=null;MzStrongFont=null;}
+        }
+        public static void MzStrongLabel(Rect rect,string text,GUIStyle style)
+        {
+            if(MzStrongFont!=null)GUIStyle.SetDefaultFont(MzStrongFont);
+            try{GUI.Label(rect,text,style);}finally{GUIStyle.SetDefaultFont(MzFont!=null?MzFont:GUI.skin.font);}
+        }
+        public static void MzTitle(float x,float y,float w,string text)
+        {
+            if(!MzUiPaint)return;
+            if(text=="Aurora X Ceo 𝒅𝒐𝒏𝒒 𝒏𝒉𝒂𝒕"&&MzBrandTitle(x,y,w))return;
+            if(MzTitleStyle==null){var style=new GUIStyle();style.fontSize=19;style.wordWrap=false;style.alignment=TextAnchor.MiddleLeft;stylestyle.normal.textColor=new Color(1,1,1,1);MzTitleStyle=style;}MzStrongLabel(new Rect(x,y,w,32),MzUiText(text),MzTitleStyle);
+        }
+        public static void MzSmall(float x,float y,float w,string text)
+        {
+            if(!MzUiPaint)return;
+            if(MzSmallStyle==null){var style=new GUIStyle();style.fontSize=13;style.wordWrap=false;style.alignment=TextAnchor.MiddleLeft;stylestyle.normal.textColor=new Color(1,1,1,1);MzSmallStyle=style;}
+            GUI.Label(new Rect(x,y,w,22),MzUiText(text),MzSmallStyle);
+        }
+        public static void MzColorSlider(int channel,float x,float y,string label)
+        {
+            Color c=MzSelectedColor();float value=channel==0?c.r:channel==1?c.g:c.b;MzTint(.88f,.88f,.94f,MzOpenAnim);MzSmall(x,y,64,label+" "+((int)(value*255)).ToString());
+            var e=Event.current;int mode=5+channel;float tw=238f;
+            if(MzOpen&&e.type==EventType.MouseDown&&new Rect(x+66,y-2,tw,28).Contains(MzPointer)){MzDragMode=mode;e.Use();}
+            if(MzDragMode==mode&&(e.type==EventType.Used||e.type==EventType.MouseDrag||e.type==EventType.MouseUp)){
+                bool save=e.type==EventType.MouseUp;value=Mathf.Clamp((MzPointer.x-x-66)/tw,0,1);if(channel==0)c.r=value;else if(channel==1)c.g=value;else c.b=value;MzSetColor(c,save);if(save)MzDragMode=0;e.Use();
+            }
+            float cr=channel==0?1:.4f,cg=channel==1?1:.4f,cb=channel==2?1:.4f;
+            MzTint(.20f,.22f,.26f,.90f*MzOpenAnim);MzFill(x+66,y+8,tw,6,3);
+            MzTint(cr,cg,cb,MzOpenAnim);MzFill(x+66,y+8,tw*value,6,3);
+            MzTint(0,0,0,.32f*MzOpenAnim);MzFill(x+66+tw*value-8,y+4.5f,16,16,8);
+            MzTint(.94f,.90f,.98f,MzOpenAnim);MzFill(x+66+tw*value-8,y+3,16,16,8);
+            MzTint(cr,cg,cb,MzOpenAnim);MzFill(x+66+tw*value-3,y+8,6,6,3);
+        }
+        public static void MzMenuModeRow(float x,float y,string label,bool active,int mode)
+        {
+            float o=MzOpenAnim;
+            MzTint(.115f,.133f,.16f,o);MzFill(x,y,306,38,9);
+            if(active){MzAccent(o);MzFill(x+1,y+6,3,26,1.5f);}
+            MzTint(.94f,.94f,.96f,o);MzText(x+15,y+7,210,label);
+            MzRefCheck(x+262,y+4,active);
+            if(MzTap(x,y,306,38))MzSetMenuMode(mode);
+        }
+        public static void MzColorPanel(float x,float y)
+        {
+            const float height=360f,header=44f,bw=154f;
+            const float content=396f;
+            for(int i=0;i<2;i++){
+                float py=y;
+                bool active=MzColorTarget==i;
+                if(active){MzAccent(.38f*MzOpenAnim);MzFill(x+i*bw-2,py-2,148,38,9);}
+                MzTint(active?.19f:.115f,active?.21f:.133f,active?.24f:.16f,MzOpenAnim);
+                MzFill(x+i*bw,py,144,34,8);
+                if(active)MzAccent(MzOpenAnim);else MzTint(.82f,.83f,.86f,MzOpenAnim);
+                MzCenter(x+i*bw,py,144,34,i==0?"Fov":"Menu");
+                if(MzTap(x+i*bw,py,144,34))MzColorTarget=i;
+            }
+            MzScrollBefore(x,y+header,height-header,content);
+            float offset=MzScroll[3],baseY=y+header-offset;
+            Color selected=MzSelectedColor();
+            MzTint(.115f,.133f,.16f,.95f*MzOpenAnim);MzFill(x,baseY,306,40,10);
+            MzTint(selected.r,selected.g,selected.b,.28f*MzOpenAnim);MzFill(x+6,baseY+4,32,32,10);
+            MzTint(selected.r,selected.g,selected.b,MzOpenAnim);MzFill(x+10,baseY+8,24,24,8);
+            MzTint(.94f,.94f,.96f,MzOpenAnim);MzSmall(x+46,baseY+9,250,"#"+MzColorHex(selected)+(MzColorTarget==1?"  Menu Color":"  Fov Color"));
+            MzTint(.82f,.83f,.86f,MzOpenAnim);MzSmall(x,baseY+52,180,"Menu Mode");
+            MzMenuModeRow(x,baseY+76,"4 Finger x3",MzMenuMode==0,0);
+            MzMenuModeRow(x,baseY+120,"Toggle Button",MzMenuMode==1,1);
+            for(int i=0;i<18;i++){
+                const float pw=52f,ph=33f;float px=x+(i%6)*pw,py=baseY+176+(i/6)*38;
+                Color c=MzPalette[i];bool active=Math.Abs(selected.r-c.r)<.006f&&Math.Abs(selected.g-c.g)<.006f&&Math.Abs(selected.b-c.b)<.006f;
+                if(active){MzAccent(MzOpenAnim);MzFill(px-2,py-2,pw,ph+2,9);}
+                MzTint(c.r,c.g,c.b,MzOpenAnim);MzFill(px,py,pw-5,ph-2,7);
+                if(MzTap(px,py,pw-5,ph-2))MzSetColor(c,true);
+            }
+            MzColorSlider(0,x,baseY+290,"Red");MzColorSlider(1,x,baseY+322,"Green");MzColorSlider(2,x,baseY+354,"Blue");
+            if(MzColorTarget==1){
+                MzTint(.115f,.133f,.16f,MzOpenAnim);MzFill(x,baseY+382,306,36,9);
+                MzAccent(MzOpenAnim);MzCenter(x,baseY+382,306,36,"Reset To Orange");
+                if(MzTap(x,baseY+382,306,36))MzSetColor(new Color(.98f,.34f,.19f,1),true);
+            }
+            MzScrollAfter(x,y+header,height-header,content);
+        }
+
+        // UI-only GIF frames: quantized from the supplied GIF; no added native APIs.
+        public static Texture[] MzGlassFrames;
+        public static Color[] MzGlassPixels,MzGlassColors;
+        public static string[] MzGlassEncoded;
+        public static int MzGlassLoaded;
+        public static bool MzGlassFailed;
+        public static float MzGlassNext,MzGlassLast,MzGlassClock;
+        public static void MzGlassInit()
+        {
+            if(MzGlassFrames!=null)return;MzGlassFrames=new Texture[15];MzGlassEncoded=MzGlassData();MzGlassHashes=MzGlassImageHashes();
+        }
+        public static void MzGlassBackground(float x,float y)
+        {
+            if(!MzUiPaint||MzGlassFailed)return;Texture2D created=null;
+            try{
+                float now=Time.realtimeSinceStartup;
+                if(MzOpen){if(MzGlassLast>0){float dt=now-MzGlassLast;if(dt>0&&dt<.25f)MzGlassClock+=dt;}MzGlassLast=now;
+                    if(MzGlassLoaded<15&&now>=MzGlassNext){MzGlassInit();string data=MzGlassEncoded[MzGlassLoaded];
+                        if(data==null)throw new InvalidOperationException("Missing menu PNG");
+                        created=MzCheckedImage(data,MzGlassHashes[MzGlassLoaded]);
+                        MzGlassFrames[MzGlassLoaded]=created;created=null;MzGlassEncoded[MzGlassLoaded]=null;MzGlassHashes[MzGlassLoaded]=null;MzGlassLoaded++;MzGlassNext=now+.12f;
+                        if(MzGlassLoaded==15){MzGlassEncoded=null;MzGlassHashes=null;MzGlassPixels=null;MzGlassColors=null;}
+                    }
+                }else MzGlassLast=0;
+                if(MzGlassLoaded==0)return;
+                float phase=MzGlassClock%2.5f;int group=(int)(phase/.5f);float part=phase-group*.5f;int frame=group*3+(part<.17f?0:part<.33f?1:2);if(frame>=MzGlassLoaded)frame=0;
+                var texture=MzGlassFrames[frame];if(texture==null)return;MzTint(1,1,1,.55f*MzOpenAnim);GUI.DrawTexture(new Rect(x,y,382,440),texture);
+            }catch(Exception){if(created!=null)UnityEngine.Object.Destroy(created);MzGlassFailed=true;MzGlassEncoded=null;MzGlassHashes=null;MzGlassPixels=null;MzGlassColors=null;}
+        }
+        public static void MzGlassBackdrop(float x,float y){}
+    }
+}
