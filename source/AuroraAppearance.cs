@@ -121,7 +121,7 @@ namespace COW.GamePlay
         // Tools icon: independent Menu / FOV colors, persistent palette and glass.
         public static void MzColorPanel(float x,float y)
         {
-            const float height=382f,content=676f;
+            const float height=382f,content=735f;
             float top=y,bottom=y+height,o=MzOpenAnim;
             MzScrollBefore(x,y,height,content);
             float b=y-MzScroll[3];
@@ -169,6 +169,7 @@ namespace COW.GamePlay
             }
             if(MzRowVisible(b+491,38,top,bottom))MzMenuModeRow(x,b+491,MzUiText("Four Finger 3X"),MzMenuMode==0,0);
             if(MzRowVisible(b+535,38,top,bottom))MzMenuModeRow(x,b+535,MzUiText("Toggle Button"),MzMenuMode==1,1);
+            if(MzRowVisible(b+638,44,top,bottom))MzLanguageSelectorRow(x,b+638,o);
             if(MzRowVisible(b+594,39,top,bottom)){
                 MzGlassCard(x,b+594,306,39,false);
                 MzTint(.97f,.97f,.98f,o);MzCenter(x,b+594,306,39,MzUiText("Reset Menu Color"));
