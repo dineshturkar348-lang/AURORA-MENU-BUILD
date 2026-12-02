@@ -263,13 +263,19 @@ namespace COW.GamePlay
             MzFill(x,y+88,352,56,28);
             MzTint(1,1,1,o);
             MzCenter(x,y+88,352,56,"Inject");
-            if(MzTap(x,y+88,352,56))
+            // Activation screen is shown while the menu is closed, so MzTap
+            // cannot be used here (MzTap intentionally requires MzOpen). Handle the
+            // Inject button directly, then hand control to the existing menu.
+            var e=Event.current;
+            if(e!=null&&e.type==EventType.MouseUp&&new Rect(x,y+88,352,56).Contains(MzPointer))
             {
+                e.Use();
                 MzActivationScreen=false;
                 MzOpen=true;
                 MzTab=1;
                 MzDragged=false;
                 MzDragMode=0;
+                MzOpenAnim=1;
             }
         }
 
