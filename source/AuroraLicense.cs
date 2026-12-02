@@ -70,7 +70,7 @@ namespace COW.GamePlay
         public static void MzDenyLicense(string message)
         {
             MzReject(message);PlayerPrefs.DeleteKey("Aurora.OneKey.V1");MzLicenseKey=null;
-            if(MzLicenseEverActive)MzForceExit();
+            
         }
         public static JSONNode MzField(JSONNode o,string a,string b,string c)
         {
@@ -105,8 +105,12 @@ namespace COW.GamePlay
                 if(!MzMissing(nested)&&nested.IsObject)item=nested;
                 var state=MzField(item,"valid","is_valid","active");
                 if(MzMissing(state)||!state.IsBoolean||!state.AsBool){
-                    var why=MzField(item,"error",null,null);
+                    var why=MzField(item,"error","code",null);
                     string error=MzMissing(why)?"":why.Value;
+                    var statusNode=MzField(item,"status",null,null);
+                    string statusText=MzMissing(statusNode)?"":statusNode.Value;
+                    if(error=="device_limit"||statusText=="device_limit_reached"){MzReject("This license is already bound to another device");return;}
+                    if(error=="key_expired"||statusText=="expired"){MzReject("License expired");return;}
                     if(error=="ip_not_verified"){MzReject("Verify IP on the website first");return;}
                     if(error=="device_mismatch"){MzDenyLicense("Key already bound to another device; ask admin to Reset HWID");return;}
                     MzDenyLicense("License invalid, paused or expired");return;
