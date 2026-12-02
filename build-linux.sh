@@ -11,7 +11,7 @@ elif command -v csc >/dev/null 2>&1; then
 else
   echo "Missing C# compiler (install mono-devel)"; exit 1
 fi
-node source/build.cjs toolchain
+node source/build.cjs .
 node source/package.cjs
 if [[ "${SKIP_VALIDATION:-0}" != "1" ]]; then
   node source/test.cjs --quick
