@@ -7,7 +7,7 @@ namespace COW.GamePlay
     {
         // 0 English, 1 Indonesian, 2 Vietnamese, 3 Thai,
         // 4 Turkish, 5 Arabic, 6 Simplified Chinese, 7 Portuguese.
-        public static int MzLanguage;
+        public static int MzLanguage=0;
         public static bool MzChooseLanguage;
         public static Hashtable MzTranslations,MzLocalized;
         public static string[] MzLanguageNames={"English","Indonesia","Tiếng Việt","ไทย","Türkçe","العربية","中文","Português"};
