@@ -360,12 +360,12 @@ namespace COW.GamePlay
             // item behind the same real server-verified key gate.
             if(!MzAuthorized()){MzLoginPopup();return;}
 
-            float cx=x+156,cy=tab==4?y+140:y+92;
+            float cx=x+156,cy=y+92;
             if(tab==0)MzAimbotList(cx,cy);
             else if(tab==1)MzEspList(cx,cy);
             else if(tab==2)MzMiscList(cx,cy);
             else if(tab==3)MzColorPanel(cx,cy);
-            else MzKeyPanel(cx,cy);
+            else MzKeyPanel(x+156,y+92);
         }
 
         public static void MzAimbotList(float x,float y)
