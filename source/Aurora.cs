@@ -365,7 +365,7 @@ namespace COW.GamePlay
             else if(tab==1)MzEspList(cx,cy);
             else if(tab==2)MzMiscList(cx,cy);
             else if(tab==3)MzColorPanel(cx,cy);
-            else MzKeyPanel(x+156,y+140);
+            else MzKeyPanel(x+156,y+92);
         }
 
         public static void MzAimbotList(float x,float y)
