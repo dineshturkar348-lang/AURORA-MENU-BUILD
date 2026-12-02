@@ -356,9 +356,9 @@ namespace COW.GamePlay
                 MzText(x+222,y+93,540,MzMaskedLicense());
             }
 
-            // No license means no feature page is accessible. Keep every sidebar
-            // item behind the same real server-verified key gate.
-            if(!MzAuthorized()){MzLoginPopup();return;}
+            // Account is always renderable so its key/status/actions remain visible
+            // while a saved key is being re-verified. Gameplay feature tabs remain gated.
+            if(!MzAuthorized()&&tab!=4){MzLoginPopup();return;}
 
             float cx=x+156,cy=y+92;
             if(tab==0)MzAimbotList(cx,cy);
