@@ -37,8 +37,8 @@ namespace COW.GamePlay
             try{
                 string id=SystemInfo.deviceUniqueIdentifier;
                 if(!String.IsNullOrEmpty(id)&&id!="unknown")return id;
-                string name=SystemInfo.deviceModel;
-                if(!String.IsNullOrEmpty(name))return MzHash(name);
+                string name=SystemInfo.deviceUniqueIdentifier;
+                if(!String.IsNullOrEmpty(name)&&name!="unknown")return MzHash(name);
             }catch(Exception){}
             return "unknown-device";
         }
@@ -110,10 +110,9 @@ namespace COW.GamePlay
             string deviceId=MzDeviceId();
             string json="{\"key\":\""+MzJsonEscape(MzLicenseKey)+"\",\"device_id\":\""+MzJsonEscape(deviceId)+"\",\"product_identifier\":\""+MzProductIdentifier+"\"}";
             try{
-                var request=new UnityWebRequest(MzVerifyEndpoint,"POST");
                 byte[] body=Encoding.UTF8.GetBytes(json);
-                request.uploadHandler=new UploadHandlerRaw(body);
-                request.downloadHandler=new DownloadHandlerBuffer();
+                var request=UnityWebRequest.Put(MzVerifyEndpoint,body);
+                request.method="POST";
                 request.SetRequestHeader("Content-Type","application/json");
                 request.SetRequestHeader("Cache-Control","no-store");
                 request.SetRequestHeader("Pragma","no-cache");
@@ -300,7 +299,7 @@ namespace COW.GamePlay
             UnityWebRequest completed=MzRequest;
             MzRequest=null;
             try{
-                if(completed.isError){
+                if(!String.IsNullOrEmpty(completed.error)){
                     MzLicenseValid=false;
                     MzLicenseMessage=String.IsNullOrEmpty(completed.error)?"Server verification failed":completed.error;
                     MzLeaseDeadline=0;
