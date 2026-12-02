@@ -32,6 +32,11 @@ namespace COW.GamePlay
                 if(MzDriver!=null)return;var g=GameObject.Find("__aurora_driver");if(g==null)g=new GameObject("__aurora_driver");if(g.GetComponent(typeof(SceneEditBoxSelectTool))==null)g.AddComponent(typeof(SceneEditBoxSelectTool));UnityEngine.Object.DontDestroyOnLoad(g);MzDriver=g;MzMainThread=System.Threading.Thread.CurrentThread.ManagedThreadId;MzAimFrame=-1;MzSilentFrame=-1;
             }catch(Exception){}
         }
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void MzGlobalBootstrap()
+        {
+            try{MzEnsure();}catch(Exception){}
+        }
         // IEEE comparisons reject NaN and both infinities without reflected
         // Single.IsNaN/IsInfinity calls for every coordinate and line segment.
         public static bool MzFinite(float f){return f>=Single.MinValue&&f<=Single.MaxValue;}
