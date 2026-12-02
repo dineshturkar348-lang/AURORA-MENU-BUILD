@@ -204,7 +204,7 @@ namespace COW.GamePlay
             if(MzRowVisible(b+638,44,top,bottom))MzLanguageSelectorRow(x,b+638,o);
             if(MzRowVisible(b+594,39,top,bottom)){
                 MzGlassCard(x,b+594,306,39,false);
-                MzTint(.97f,.97f,.98f,o);MzCenter(x,b+594,306,306,39,MzUiText("Reset Menu"));
+                MzTint(.97f,.97f,.98f,o);MzCenter(x,b+594,306,39,MzUiText("Reset Menu"));
                 if(MzTap(x,b+594,306,39)){
                     MzResetCoreSettings();
                 }
