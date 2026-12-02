@@ -41,14 +41,12 @@ namespace COW.GamePlay
             float width=150,height=72,x=Screen.width*.5f-width*.5f,y=14;
             MzTint(0,0,0,.33f);MzFill(x+2,y+3,width,height,10);
             MzTint(.045f,.065f,.10f,.95f);MzFill(x,y,width,height,10);
-            // AIM CORE stays on top; the enemy account label and player/count row sit below it.
+            // Top counter is AIM CORE only; no "ENEMY ACCOUNT" label.
             if(MzCountStyle==null){var style=new GUIStyle();style.fontSize=20;style.alignment=TextAnchor.MiddleCenter;style.normal.textColor=new Color(1,1,1,1);MzCountStyle=style;}
             else MzCountStyle.fontSize=20;
-            MzTint(1,1,1,1);GUI.Label(new Rect(x+8,y+5,width-16,24),"AIM CORE",MzCountStyle);
-            MzTint(MzFovColor.r,MzFovColor.g,MzFovColor.b,1);
-            GUI.Label(new Rect(x+8,y+29,width-16,22),"ENEMY ACCOUNT",MzCountStyle);
-            MzFill(x+25,y+52,11,11,5.5f);MzFill(x+22,y+65,17,11,5.5f);
-            MzTint(1,1,1,1);GUI.Label(new Rect(x+45,y+47,70,30),total.ToString(),MzCountStyle);
+            MzTint(1,1,1,1);GUI.Label(new Rect(x+8,y+5,width-16,26),"AIM CORE",MzCountStyle);
+            MzFill(x+25,y+40,11,11,5.5f);MzFill(x+22,y+53,17,11,5.5f);
+            MzTint(1,1,1,1);GUI.Label(new Rect(x+45,y+36,70,30),total.ToString(),MzCountStyle);
         }
 
     }
