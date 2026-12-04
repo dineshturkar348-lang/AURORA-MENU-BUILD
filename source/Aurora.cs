@@ -348,14 +348,6 @@ namespace COW.GamePlay
             MzAccent(o);MzCenter(x+750,y+25,30,34,"×");
             if(MzTap(x+742,y+20,50,44)){MzOpen=false;MzDragMode=0;}
 
-            // License/key details are private to Account; never expose the full key in public tabs.
-            if(tab==4){
-                MzTint(.10f,.06f,.15f,.88f*g*o);MzFill(x+156,y+86,636,42,9);
-                MzTint(c.r,c.g,c.b,.80f*o);MzText(x+170,y+93,48,MzUiText("KEY"));
-                MzTint(.94f,.94f,.97f,o);
-                MzText(x+222,y+93,540,MzMaskedLicense());
-            }
-
             // Account is always renderable so its key/status/actions remain visible
             // while a saved key is being re-verified. Gameplay feature tabs remain gated.
             if(!MzAuthorized()&&tab!=4){MzLoginPopup();return;}
