@@ -338,7 +338,7 @@ namespace COW.GamePlay
             MzLabelStyle.fontSize=22;
             MzText(x+214,y+14,470,"AIM CORE");
             MzTint(.72f,.68f,.80f,.90f*o);
-            MzText(x+214,y+42,450,MzUiText("Premium Gaming Interface"));
+            MzText(x+214,y+42,450,MzUiText("Developed by Shafay"));
 
             MzTint(.12f,.13f,.15f,.72f*o);MzFill(x+700,y+25,34,34,17);
             MzGlassUiIcon(MzRefLightTheme?8:7,x+706,y+31,22,o);
