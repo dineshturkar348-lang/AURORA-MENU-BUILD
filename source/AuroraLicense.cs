@@ -375,48 +375,41 @@ namespace COW.GamePlay
             if(MzTap(x,y,620,44))MzChooseLanguage=!MzChooseLanguage;
         }
 
+        public static string MzExpiryDisplay()
+        {
+            if(MzExpiryUtc==DateTime.MinValue)return "Not available";
+            try{return MzExpiryUtc.ToLocalTime().ToString("dd MMM yyyy, HH:mm");}catch(Exception){return "Not available";}
+        }
+
         public static void MzKeyPanel(float x,float y)
         {
             float o=MzOpenAnim;
-            float top=y+8f;
             var e=Event.current;
+            float top=y+8f;
 
-            // Fixed Account viewport: all five controls are intentionally visible
-            // without relying on the old scroll implementation.
-            MzTint(.055f,.035f,.09f,.92f*o);MzFill(x,top,620,54,11);
-            MzTint(.97f,.97f,1,o);MzText(x+18,top+13,170,MzUiText("KEY"));
-            MzAccent(o);MzText(x+180,top+13,420,MzMaskedLicense());
+            MzTint(.055f,.035f,.09f,.92f*o);MzFill(x,top,620,46,11);
+            MzTint(.97f,.97f,1,o);MzText(x+18,top+9,560,MzUiText("ACCOUNT"));
 
-            float timerY=top+64f;
-            MzTint(.055f,.035f,.09f,.92f*o);MzFill(x,timerY,620,54,11);
+            float timerY=top+56f;
+            MzTint(.055f,.035f,.09f,.92f*o);MzFill(x,timerY,620,62,11);
             MzTint(.97f,.97f,1,o);MzText(x+18,timerY+7,180,MzUiText("KEY TIMER"));
-            MzAccent(o);MzText(x+18,timerY+28,580,MzAuthorized()?MzCountdown():(MzRequest!=null?"Verifying license...":(String.IsNullOrEmpty(MzLicenseKey)?"No active key":MzLicenseMessage)));
+            MzAccent(o);MzText(x+18,timerY+31,580,MzAuthorized()?MzCountdown():(MzRequest!=null?"Verifying license...":(String.IsNullOrEmpty(MzLicenseKey)?"No active key":MzLicenseMessage)));
 
-            float versionY=timerY+64f;
-            MzTint(.055f,.035f,.09f,.92f*o);MzFill(x,versionY,620,48,11);
-            MzTint(.97f,.97f,1,o);MzText(x+18,versionY+10,250,MzUiText("VERSION"));
-            MzAccent(o);MzText(x+500,versionY+10,100,"1.4.0");
+            float expiryY=timerY+72f;
+            MzTint(.055f,.035f,.09f,.92f*o);MzFill(x,expiryY,620,54,11);
+            MzTint(.97f,.97f,1,o);MzText(x+18,expiryY+8,220,MzUiText("KEY EXPIRY"));
+            MzAccent(o);MzText(x+250,expiryY+8,350,MzAuthorized()?MzExpiryDisplay():"Not available");
 
-            float feedbackY=versionY+58f;
-            MzTint(.055f,.035f,.09f,.92f*o);MzFill(x,feedbackY,620,54,11);
-            MzFeedbackIcon(x+18,feedbackY+16,o);
-            MzTint(.97f,.97f,1,o);MzText(x+55,feedbackY+13,520,MzUiText("Feedback"));
+            float supportY=expiryY+64f;
+            MzTint(.055f,.035f,.09f,.92f*o);MzFill(x,supportY,620,54,11);
+            MzFeedbackIcon(x+18,supportY+16,o);
+            MzTint(.97f,.97f,1,o);MzText(x+55,supportY+13,520,MzUiText("Support"));
 
-            float logoutY=feedbackY+64f;
-            MzTint(.055f,.035f,.09f,.92f*o);MzFill(x,logoutY,620,54,11);
-            MzLogoutIcon(x+18,logoutY+16,o);
-            MzTint(.97f,.97f,1,o);MzText(x+55,logoutY+13,520,MzUiText("Sign Out"));
-
-            // Handle these two actions directly on MouseUp so Account buttons
-            // cannot be swallowed by the generic scroll-capture layer.
             if(e!=null&&e.type==EventType.MouseUp&&MzPressValid&&!MzDragged){
                 Vector2 down=new Vector2(MzPressX,MzPressY);
                 Vector2 up=MzPointer;
-                if(new Rect(x,feedbackY,620,54).Contains(down)&&new Rect(x,feedbackY,620,54).Contains(up)){
+                if(new Rect(x,supportY,620,54).Contains(down)&&new Rect(x,supportY,620,54).Contains(up)){
                     e.Use();MzOpenFeedback();return;
-                }
-                if(new Rect(x,logoutY,620,54).Contains(down)&&new Rect(x,logoutY,620,54).Contains(up)){
-                    e.Use();MzLogout();return;
                 }
             }
         }
