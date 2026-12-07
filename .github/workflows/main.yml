@@ -1,0 +1,58 @@
+name: Build Aurora Assembly-CSharp patch
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mono-complete libgdiplus
+
+      - name: Show tool versions
+        run: |
+          node --version
+          mono --version
+          mono-csc --version
+          test -x "$(command -v mono-csc)"
+
+      - name: Build Assembly-CSharp patch bytes
+        run: |
+          chmod +x build-linux.sh
+          SKIP_VALIDATION=1 ./build-linux.sh
+
+      - name: Verify patch artifact
+        run: |
+          test -s source/dist/Assembly-CSharp-patch.bytes
+          test -s source/dist/SHA256SUMS.txt
+          sha256sum source/dist/Assembly-CSharp-patch.bytes
+          ls -lh source/dist/Assembly-CSharp-patch.bytes
+
+      - name: Upload Assembly-CSharp patch artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Assembly-CSharp-patch-bytes
+          path: |
+            source/dist/Assembly-CSharp-patch.bytes
+            source/dist/SHA256SUMS.txt
+            source/dist/manifest.json
+            source/dist/layout-report.json
+          if-no-files-found: error
